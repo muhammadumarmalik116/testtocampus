@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Test to Campus</title>
+  <meta name="description" content="Pakistan's university entry tests in one place.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <nav class="container nav-inner" aria-label="Main">
+      <a class="logo" href="index.html">
+        <img class="logo-light" src="images/logo-light-bg.svg" alt="Test to Campus" width="528" height="100">
+        <img class="logo-dark" src="images/logo-dark-bg.svg" alt="Test to Campus" width="528" height="100">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="tests.html">Entry Tests</a></li>
+        <li><a href="dates.html">Test Dates</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="prep.html">Prep Material</a></li>
+        <li><a href="about.html">About & Contact</a></li>
+      </ul>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Every entry test.<br><span>One clear path to campus.</span></h1>
+          <p>Find Pakistan's major university entry tests, track dates, practise with quizzes and prepare with confidence.</p>
+          <form class="search-form" action="tests.html">
+            <input type="search" name="q" placeholder="Search a test, e.g. NUST" aria-label="Search entry tests">
+            <button class="btn" type="submit">Search</button>
+          </form>
+        </div>
+        <aside class="next-card" aria-live="polite">
+          <p class="muted">Next on the calendar</p>
+          <div class="big-number" id="next-days">–</div>
+          <p class="muted">days to go</p>
+          <h2 id="next-title">Loading…</h2>
+          <p class="muted" id="next-date"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Coming up</h2>
+      <div id="home-dates"></div>
+      <a class="btn outline" href="dates.html">See all dates</a>
+    </section>
+
+    <section class="container">
+      <h2>Start preparing</h2>
+      <div class="grid">
+        <article class="card"><h3>Practice quizzes</h3><p>MDCAT, ECAT and NUST NET, with instant scores and explanations.</p><p><a href="quizzes.html">Take a quiz</a></p></article>
+        <article class="card"><h3>Prep material</h3><p>Syllabus outlines, subject notes and study tips.</p><p><a href="prep.html">Open material</a></p></article>
+        <article class="card"><h3>Compare tests</h3><p>Filter by medical, engineering, computer science or business.</p><p><a href="tests.html">Browse tests</a></p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Test to Campus</strong>: a first-semester AICT student project.</p>
+      <p>Not an official website of any university or testing body. Always confirm dates and rules on the official source.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

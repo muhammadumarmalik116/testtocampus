@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Dates | Test to Campus</title>
+  <meta name="description" content="Upcoming entry test and registration dates with days remaining.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <nav class="container nav-inner" aria-label="Main">
+      <a class="logo" href="index.html">
+        <img class="logo-light" src="images/logo-light-bg.svg" alt="Test to Campus" width="528" height="100">
+        <img class="logo-dark" src="images/logo-dark-bg.svg" alt="Test to Campus" width="528" height="100">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tests.html">Entry Tests</a></li>
+        <li><a href="dates.html" aria-current="page">Test Dates</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="prep.html">Prep Material</a></li>
+        <li><a href="about.html">About & Contact</a></li>
+      </ul>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-head"><div class="container"><h1>Test Dates</h1><p>Sorted by nearest date. Last updated <span id="updated"></span>.</p></div></div>
+    <section class="container">
+      <div class="chips">
+        <button type="button" class="chip active" data-type="all">All</button>
+        <button type="button" class="chip" data-type="Test">Tests</button>
+        <button type="button" class="chip" data-type="Deadline">Deadlines</button>
+      </div>
+      <div id="date-list"></div>
+      <noscript><p>Please turn on JavaScript to see the dates.</p></noscript>
+      <div class="card">
+        <h3>Waiting for exact dates</h3>
+        <p>NUST has given only month windows for NET-2 to NET-4. MDCAT, ECAT, FAST, GIKI and PIEAS dates for 2027 are not listed here yet. Check the <a href="tests.html">official links</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Test to Campus</strong>: a first-semester AICT student project.</p>
+      <p>Not an official website of any university or testing body. Always confirm dates and rules on the official source.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/dates.js"></script>
+</body>
+</html>

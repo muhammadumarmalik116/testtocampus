@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & Contact | Test to Campus</title>
+  <meta name="description" content="About the project, our team, FAQ and feedback.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <nav class="container nav-inner" aria-label="Main">
+      <a class="logo" href="index.html">
+        <img class="logo-light" src="images/logo-light-bg.svg" alt="Test to Campus" width="528" height="100">
+        <img class="logo-dark" src="images/logo-dark-bg.svg" alt="Test to Campus" width="528" height="100">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tests.html">Entry Tests</a></li>
+        <li><a href="dates.html">Test Dates</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="prep.html">Prep Material</a></li>
+        <li><a href="about.html" aria-current="page">About & Contact</a></li>
+      </ul>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-head"><div class="container"><h1>About & Contact</h1><p>Students must follow many tests on many websites. We bring them together so nobody misses a deadline.</p></div></div>
+    <section class="container">
+      <h2>Our team</h2>
+      <div class="grid"><article class="card"><h3>Muhammad Umar Malik</h3><p class="muted">Team Lead and Lead Developer</p></article><article class="card"><h3>Farzeen Mumtaz</h3><p class="muted">UI/UX Designer and CSS Developer</p></article><article class="card"><h3>Talha Qureshi</h3><p class="muted">HTML Developer and Content Writer</p></article><article class="card"><h3>Areeba Khalid</h3><p class="muted">Documentation Lead</p></article><article class="card"><h3>Aneeqa Munir</h3><p class="muted">Quiz Content Developer and QA Tester</p></article></div>
+    </section>
+    <section class="container">
+      <h2>FAQ</h2>
+      <button type="button" class="acc-btn" aria-expanded="false">Is this an official website?</button>
+      <div class="acc-panel" hidden><p>No. It is a student project. Confirm everything on the organiser's website.</p></div>
+      <button type="button" class="acc-btn" aria-expanded="false">Are the quiz questions past papers?</button>
+      <div class="acc-panel" hidden><p>No. Our team wrote them for practice.</p></div>
+      <button type="button" class="acc-btn" aria-expanded="false">Where is my best score saved?</button>
+      <div class="acc-panel" hidden><p>Only in your own browser. Clearing site data removes it.</p></div>
+    </section>
+    <section class="container">
+      <h2>Send feedback</h2>
+      <form class="form" id="feedback" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" autocomplete="name">
+        <p class="error" id="name-error"></p>
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email">
+        <p class="error" id="email-error"></p>
+        <label for="message">Message</label>
+        <textarea id="message" rows="5"></textarea>
+        <p class="error" id="message-error"></p>
+        <button class="btn" type="submit">Send</button>
+        <p id="status" role="status" style="margin-top:1rem"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Test to Campus</strong>: a first-semester AICT student project.</p>
+      <p>Not an official website of any university or testing body. Always confirm dates and rules on the official source.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
