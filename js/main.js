@@ -14,13 +14,15 @@ const themeButton = document.querySelector("#theme-btn");
 function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   themeButton.textContent = theme === "dark" ? "Light" : "Dark";
-  saveItem("theme", theme);
 }
-setTheme(readItem("theme") || "light");
+// The <head> script already chose the theme; here we only set the button label.
+setTheme(document.documentElement.getAttribute("data-theme"));
 
 themeButton.addEventListener("click", () => {
   const current = document.documentElement.getAttribute("data-theme");
-  setTheme(current === "dark" ? "light" : "dark");
+  const next = current === "dark" ? "light" : "dark";
+  setTheme(next);
+  saveItem("theme", next);
 });
 
 // 2. Hamburger menu
@@ -30,6 +32,15 @@ const navLinks = document.querySelector("#nav-links");
 menuButton.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", isOpen);
+});
+
+// Escape closes the mobile menu
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navLinks.classList.contains("open")) {
+    navLinks.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", false);
+    menuButton.focus();
+  }
 });
 
 // 3. Accordion (used on Prep Material and About)

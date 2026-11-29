@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quizzes | Test to Campus</title>
   <meta name="description" content="Free practice quizzes for MDCAT, ECAT and NUST NET.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quizzes | Test to Campus">
+  <meta property="og:description" content="Free practice quizzes for MDCAT, ECAT and NUST NET.">
+  <meta property="og:image" content="https://muhammadumarmalik116.github.io/testtocampus/images/social.png">
+  <script>
+    // Set the theme before the page is drawn, so dark mode does not flash white.
+    var theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try { theme = localStorage.getItem("theme") || theme; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme);
+  </script>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
