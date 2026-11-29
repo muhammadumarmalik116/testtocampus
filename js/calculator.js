@@ -51,4 +51,6 @@ get("calc").addEventListener("submit", (event) => {
 });
 
 select.addEventListener("change", loadFormula);
+// Hide an old result as soon as any mark or weight changes
+get("calc").addEventListener("input", () => { get("calc-result").innerHTML = ""; });
 loadFormula();

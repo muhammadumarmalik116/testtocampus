@@ -13,6 +13,7 @@ if (myTests().length) {
 if (events.length > 0) {
   const next = events[0];
   document.querySelector("#next-days").textContent = daysLeft(next.date);
+  document.querySelector("#next-unit").textContent = daysLeft(next.date) === 1 ? "day to go" : "days to go";
   document.querySelector("#next-title").textContent = next.title;
   document.querySelector("#next-date").textContent = niceDate(next.date) + " · " + next.type;
   document.querySelector("#home-dates").innerHTML = events.slice(0, 3).map(dateRow).join("");

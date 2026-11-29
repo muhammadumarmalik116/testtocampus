@@ -90,12 +90,16 @@ const FIELD_NAMES = { medical: "Medical", engineering: "Engineering", computer: 
 
 // "My tests": the ids the student starred, kept in localStorage as JSON text
 function myTests() {
-  try { return JSON.parse(localStorage.getItem("my-tests")) || []; } catch (e) { return []; }
+  try {
+    const saved = JSON.parse(localStorage.getItem("my-tests"));
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) { return []; }
 }
 function toggleMyTest(id) {
   const saved = myTests();
   const next = saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id];
-  try { localStorage.setItem("my-tests", JSON.stringify(next)); } catch (e) { /* storage blocked */ }
+  try { localStorage.setItem("my-tests", JSON.stringify(next)); }
+  catch (e) { alert("Saving is turned off in this browser."); }
 }
 function starButton(id) {
   const saved = myTests().includes(id);

@@ -6,6 +6,7 @@ const noResult = document.querySelector("#no-result");
 const compareBox = document.querySelector("#compare");
 let selectedField = "all";
 let compareIds = [];
+document.querySelector("#updated").textContent = LAST_UPDATED;
 
 grid.innerHTML = TESTS.map((t) => `
   <article class="card test-card" data-id="${t.id}" data-field="${t.fields.join(" ")}">
