@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aggregate Calculator | Test to Campus</title>
+  <meta name="description" content="Estimate your admission aggregate from Matric, intermediate and entry test marks.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aggregate Calculator | Test to Campus">
+  <meta property="og:description" content="Estimate your admission aggregate from Matric, intermediate and entry test marks.">
+  <meta property="og:image" content="https://muhammadumarmalik116.github.io/testtocampus/images/social.png">
+  <script>
+    // Set the theme before the page is drawn, so dark mode does not flash white.
+    var theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try { theme = localStorage.getItem("theme") || theme; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme);
+  </script>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <nav class="container nav-inner" aria-label="Main">
+      <a class="logo" href="index.html">
+        <img class="logo-light" src="images/logo-light-bg.svg" alt="Test to Campus" width="528" height="100">
+        <img class="logo-dark" src="images/logo-dark-bg.svg" alt="Test to Campus" width="528" height="100">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tests.html">Entry Tests</a></li>
+        <li><a href="dates.html">Test Dates</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="prep.html">Prep Material</a></li>
+        <li><a href="calculator.html" aria-current="page">Calculator</a></li>
+        <li><a href="about.html">About & Contact</a></li>
+      </ul>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-head"><div class="container"><h1>Aggregate Calculator</h1><p>An estimate of your merit aggregate. It does not promise admission.</p></div></div>
+    <section class="container">
+      <form class="form" id="calc" novalidate>
+        <label for="formula">Formula</label>
+        <select id="formula"></select>
+        <p class="small muted" id="formula-source"></p>
+        <h3>Weightage (%)</h3>
+        <div class="pair three"><div><label for="w-test">Test</label><input type="number" id="w-test" min="0" step="any" value="" inputmode="decimal"></div><div><label for="w-hssc">HSSC</label><input type="number" id="w-hssc" min="0" step="any" value="" inputmode="decimal"></div><div><label for="w-ssc">Matric</label><input type="number" id="w-ssc" min="0" step="any" value="" inputmode="decimal"></div></div>
+        <h3>Your marks</h3>
+        <div class="pair"><div><label for="test-got">Entry test: obtained</label><input type="number" id="test-got" min="0" step="any" value="" inputmode="decimal"></div><div><label for="test-total">Entry test: total</label><input type="number" id="test-total" min="0" step="any" value="" inputmode="decimal"></div></div>
+        <div class="pair"><div><label for="hssc-got">Intermediate: obtained</label><input type="number" id="hssc-got" min="0" step="any" value="" inputmode="decimal"></div><div><label for="hssc-total">Intermediate: total</label><input type="number" id="hssc-total" min="0" step="any" value="1100" inputmode="decimal"></div></div>
+        <div class="pair"><div><label for="ssc-got">Matric: obtained</label><input type="number" id="ssc-got" min="0" step="any" value="" inputmode="decimal"></div><div><label for="ssc-total">Matric: total</label><input type="number" id="ssc-total" min="0" step="any" value="1100" inputmode="decimal"></div></div>
+        <p class="error" id="calc-error" role="alert"></p>
+        <button class="btn" type="submit">Calculate</button>
+        <div id="calc-result" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Test to Campus</strong>: a first-semester AICT student project.</p>
+      <p>Not an official website of any university or testing body. Always confirm dates and rules on the official source.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>

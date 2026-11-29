@@ -36,6 +36,7 @@
         <li><a href="dates.html">Test Dates</a></li>
         <li><a href="quizzes.html">Quizzes</a></li>
         <li><a href="prep.html">Prep Material</a></li>
+        <li><a href="calculator.html">Calculator</a></li>
         <li><a href="about.html">About & Contact</a></li>
       </ul>
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
@@ -44,113 +45,14 @@
   </header>
 
   <main id="main">
-    <div class="page-head"><div class="container"><h1>Entry Tests</h1><p>Search by name or filter by field. Details last updated 29 November 2026.</p></div></div>
+    <div class="page-head"><div class="container"><h1>Entry Tests</h1><p>Search by name or filter by field. Tick two or three to compare, or star the ones you care about. Last updated 29 November 2026.</p></div></div>
     <section class="container">
       <input type="search" id="search" placeholder="Search tests or universities" aria-label="Search tests">
-      <div class="chips"><button type="button" class="chip active" data-field="all">All</button><button type="button" class="chip" data-field="medical">Medical</button><button type="button" class="chip" data-field="engineering">Engineering</button><button type="button" class="chip" data-field="computer">Computer Science</button><button type="button" class="chip" data-field="business">Business</button></div>
+      <div class="chips"><button type="button" class="chip active" data-field="all">All</button><button type="button" class="chip" data-field="medical">Medical</button><button type="button" class="chip" data-field="engineering">Engineering</button><button type="button" class="chip" data-field="computer">Computer Science</button><button type="button" class="chip" data-field="business">Business</button><button type="button" class="chip" data-field="mine">★ My tests</button></div>
       <p id="no-result" hidden>No test matches your search.</p>
-      <div class="grid">
-        <article class="card test-card" data-field="medical">
-          <span class="tag">Medical</span>
-          <h2>MDCAT</h2>
-          <dl>
-            <dt>Organiser</dt><dd>PMDC, with provincial admitting universities</dd>
-            <dt>Dates</dt><dd>2026 test was held on 20 September 2026. 2027 date not announced.</dd>
-            <dt>Syllabus overview</dt><dd>180 MCQs: Biology 81, Chemistry 45, Physics 36, English 9, Logical Reasoning 9. No negative marking (2026 pattern).</dd>
-          </dl>
-          <a href="https://pmdc.pk" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="engineering computer">
-          <span class="tag">Engineering</span><span class="tag">Computer Science</span>
-          <h2>ECAT</h2>
-          <dl>
-            <dt>Organiser</dt><dd>University of Engineering and Technology (UET) Lahore</dd>
-            <dt>Dates</dt><dd>2027 schedule not listed yet.</dd>
-            <dt>Syllabus overview</dt><dd>100 questions, 400 marks, 100 minutes, no negative marking. English plus a subject combination such as Maths, Physics and Chemistry.</dd>
-          </dl>
-          <a href="https://ecat.uet.edu.pk/General/Ecat" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="medical engineering computer business">
-          <span class="tag">Medical</span><span class="tag">Engineering</span><span class="tag">Computer Science</span><span class="tag">Business</span>
-          <h2>NUST NET</h2>
-          <dl>
-            <dt>Organiser</dt><dd>National University of Sciences and Technology (NUST)</dd>
-            <dt>Dates</dt><dd>Tentative: NET-2 in Jan to Mar 2027, NET-3 in Apr 2027, NET-4 in Jun to Jul 2027.</dd>
-            <dt>Syllabus overview</dt><dd>200 MCQs in 3 hours. Engineering paper: Maths 50%, Physics 30%, English 20% (2026 pattern).</dd>
-          </dl>
-          <a href="https://ugadmissions.nust.edu.pk" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="engineering computer business">
-          <span class="tag">Engineering</span><span class="tag">Computer Science</span><span class="tag">Business</span>
-          <h2>FAST-NUCES Test</h2>
-          <dl>
-            <dt>Organiser</dt><dd>National University of Computer and Emerging Sciences</dd>
-            <dt>Dates</dt><dd>2027 dates not announced. Tests were scheduled for June to July in 2026.</dd>
-            <dt>Syllabus overview</dt><dd>Computer-based. Maths, IQ and English, with content depending on the programme.</dd>
-          </dl>
-          <a href="https://www.nu.edu.pk/Admissions/Schedule" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="engineering computer business">
-          <span class="tag">Engineering</span><span class="tag">Computer Science</span><span class="tag">Business</span>
-          <h2>GIKI Admission Test</h2>
-          <dl>
-            <dt>Organiser</dt><dd>Ghulam Ishaq Khan Institute, Topi</dd>
-            <dt>Dates</dt><dd>2027 undergraduate test date: check the official site.</dd>
-            <dt>Syllabus overview</dt><dd>See the official syllabus for subjects and weightage.</dd>
-          </dl>
-          <a href="https://giki.edu.pk/admissions/admissions-undergraduates/" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="business computer">
-          <span class="tag">Business</span><span class="tag">Computer Science</span>
-          <h2>IBA Karachi Aptitude Test</h2>
-          <dl>
-            <dt>Organiser</dt><dd>Institute of Business Administration, Karachi</dd>
-            <dt>Dates</dt><dd>Round 1: 20 Dec 2026. Round 2: 21 Mar 2027. Round 3: 20 Jun 2027.</dd>
-            <dt>Syllabus overview</dt><dd>Aptitude test for business, computer science, maths and social science programmes. Check IBA for the section details.</dd>
-          </dl>
-          <a href="https://admissions.iba.edu.pk/admissions_schedule.php" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="engineering computer business">
-          <span class="tag">Engineering</span><span class="tag">Computer Science</span><span class="tag">Business</span>
-          <h2>COMSATS Entry Test</h2>
-          <dl>
-            <dt>Organiser</dt><dd>COMSATS University Islamabad (CUI)</dd>
-            <dt>Dates</dt><dd>Spring 2027 sittings run December 2026 to January 2027, by campus.</dd>
-            <dt>Syllabus overview</dt><dd>CUI's own computer-based test. NTS NAT, GAT or HEC HAT scores are also listed as accepted.</dd>
-          </dl>
-          <a href="https://admissions.comsats.edu.pk" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="engineering computer business medical">
-          <span class="tag">Engineering</span><span class="tag">Computer Science</span><span class="tag">Business</span><span class="tag">Medical</span>
-          <h2>NTS NAT</h2>
-          <dl>
-            <dt>Organiser</dt><dd>National Testing Service (NTS)</dd>
-            <dt>Dates</dt><dd>NAT-XII: 13 December 2026. Held in several series through the year.</dd>
-            <dt>Syllabus overview</dt><dd>Aptitude test with verbal, quantitative, analytical and subject sections. Accepted by various universities.</dd>
-          </dl>
-          <a href="https://www.nts.org.pk" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="business computer engineering">
-          <span class="tag">Business</span><span class="tag">Computer Science</span><span class="tag">Engineering</span>
-          <h2>LUMS LCAT</h2>
-          <dl>
-            <dt>Organiser</dt><dd>Lahore University of Management Sciences</dd>
-            <dt>Dates</dt><dd>LCAT: 21 March 2027. Application closes 27 January 2027.</dd>
-            <dt>Syllabus overview</dt><dd>LUMS also accepts SAT and ACT. Check LUMS for the current test format.</dd>
-          </dl>
-          <a href="https://lums.edu.pk" target="_blank" rel="noopener">Official website</a>
-        </article>
-        <article class="card test-card" data-field="engineering computer">
-          <span class="tag">Engineering</span><span class="tag">Computer Science</span>
-          <h2>PIEAS Written Test</h2>
-          <dl>
-            <dt>Organiser</dt><dd>Pakistan Institute of Engineering and Applied Sciences</dd>
-            <dt>Dates</dt><dd>2026 tests were on 12 April and 12 July. 2027 dates not announced.</dd>
-            <dt>Syllabus overview</dt><dd>Written test for engineering and computing programmes. See the official leaflet for subjects.</dd>
-          </dl>
-          <a href="https://admissions.pieas.edu.pk" target="_blank" rel="noopener">Official website</a>
-        </article>
-      </div>
+      <div class="grid" id="test-grid"></div>
+      <noscript><p>Please turn on JavaScript to see the tests.</p></noscript>
+      <div id="compare" aria-live="polite"></div>
     </section>
   </main>
 
@@ -162,6 +64,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
   <script src="js/tests.js"></script>
 </body>
 </html>
