@@ -45,10 +45,27 @@ get("calc").addEventListener("submit", (event) => {
   get("calc-error").textContent = "";
   const points = parts.map(([got, total], i) => (got / total) * weights[i]);
   const sum = points[0] + points[1] + points[2];
+  // Breakdown bar: each coloured part is as wide as the points it adds to the total
   get("calc-result").innerHTML = `<div class="card"><p class="muted">Your estimated aggregate</p>
-    <div class="big-number">${sum.toFixed(2)}%</div>
-    <p>Test ${points[0].toFixed(2)} + Intermediate ${points[1].toFixed(2)} + Matric ${points[2].toFixed(2)}</p></div>`;
+    <div class="big-number" id="agg-number">0.00%</div>
+    <div class="agg-bar" aria-hidden="true">
+      <span class="part-test" style="--w:${points[0]}%"></span><span class="part-hssc" style="--w:${points[1]}%"></span><span class="part-ssc" style="--w:${points[2]}%"></span>
+    </div>
+    <p><span class="key part-test"></span>Test ${points[0].toFixed(2)} + <span class="key part-hssc"></span>Intermediate ${points[1].toFixed(2)} + <span class="key part-ssc"></span>Matric ${points[2].toFixed(2)}</p></div>`;
+  countTo(get("agg-number"), sum);
 });
+
+// Count the result up from 0 to the final value in about one second
+function countTo(element, value) {
+  if (reduceMotion) { element.textContent = value.toFixed(2) + "%"; return; }
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / 1000, 1);
+    element.textContent = (value * progress).toFixed(2) + "%";
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
 
 select.addEventListener("change", loadFormula);
 // Hide an old result as soon as any mark or weight changes

@@ -47,10 +47,12 @@
   <main id="main">
     <div class="page-head"><div class="container"><h1>Entry Tests</h1><p>Search by name or filter by field. Tick two or three to compare, or star the ones you care about. Last updated <span id="updated"></span>.</p></div></div>
     <section class="container">
-      <input type="search" id="search" placeholder="Search tests or universities" aria-label="Search tests">
+      <input type="search" id="search" placeholder="Search tests or universities (press /)" aria-label="Search tests">
       <div class="chips"><button type="button" class="chip active" data-field="all">All</button><button type="button" class="chip" data-field="medical">Medical</button><button type="button" class="chip" data-field="engineering">Engineering</button><button type="button" class="chip" data-field="computer">Computer Science</button><button type="button" class="chip" data-field="business">Business</button><button type="button" class="chip" data-field="mine">★ My tests</button></div>
+      <p class="muted small" id="result-count" aria-live="polite"></p>
       <p id="no-result" hidden>No test matches your search.</p>
-      <div class="grid" id="test-grid"></div>
+      <!-- data-no-reveal: these cards use their own "pop" animation each time the filter shows them -->
+      <div class="grid" id="test-grid" data-no-reveal></div>
       <noscript><p>Please turn on JavaScript to see the tests.</p></noscript>
       <div id="compare" aria-live="polite"></div>
     </section>
@@ -64,6 +66,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
   <script src="js/data.js"></script>
   <script src="js/tests.js"></script>
 </body>

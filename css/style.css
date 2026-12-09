@@ -162,3 +162,157 @@ th, td { border: 1px solid var(--line); padding: .7rem; text-align: left; vertic
 .jump button.here { outline: 3px solid var(--teal); }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 #compare { scroll-margin-top: 110px; }
+
+/* ================================================================
+   15. Animations and effects (used with js/effects.js)
+   Rule of thumb: we only animate "transform" and "opacity",
+   because browsers can move those smoothly without redrawing the page.
+   ================================================================ */
+
+/* 15a. Page transitions: modern browsers cross-fade between our pages.
+   One CSS rule, no JavaScript. Older browsers simply load the page normally. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+main { animation: page-in .45s ease both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* 15b. Scroll reveal: JS adds .reveal (hidden), then .show when it scrolls into view */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease, border-color .2s, box-shadow .2s; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* 15c. Smooth theme switch: only while the button is clicked (class added by main.js) */
+.theme-fade, .theme-fade * { transition: background-color .4s ease, color .4s ease, border-color .4s ease !important; }
+
+/* 15d. Scroll progress bar, navbar shadow, back-to-top button */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30; background: linear-gradient(90deg, var(--teal), #5EEAD4); transform: scaleX(0); transform-origin: left; }
+.navbar { transition: box-shadow .3s; }
+.navbar.scrolled { box-shadow: 0 6px 24px rgba(11, 27, 51, .12); }
+.to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 25; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--teal-dark); color: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: 0 6px 18px rgba(13, 148, 136, .4); opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none; transition: opacity .3s, transform .3s; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+/* 15e. Toast message (replaces alert boxes) */
+.toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 40; background: var(--navy); color: #fff; border: 1px solid var(--teal); padding: .7rem 1.2rem; border-radius: 12px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; transform: translate(-50%, 30px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 15f. Richer hover effects */
+.nav-links a { position: relative; transition: background .2s, color .2s; }
+.btn { position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.btn:hover { box-shadow: 0 8px 20px rgba(13, 148, 136, .35); }
+/* Shine: a light stripe that sweeps across the button on hover */
+.btn::after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-20deg); transition: left .6s; }
+.btn:hover::after { left: 125%; }
+.card { position: relative; }
+.card:hover { box-shadow: 0 14px 30px rgba(11, 27, 51, .10); }
+[data-theme="dark"] .card:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+.chip { transition: background .2s, color .2s, transform .15s; }
+.chip:hover { transform: translateY(-2px); }
+.chip:active, .btn:active { transform: scale(.96); }
+.option { transition: border-color .2s, transform .15s, background .2s; }
+.option:hover:not(:disabled) { border-color: var(--teal); transform: translateX(4px); }
+.icon-btn { transition: border-color .2s, transform .2s; }
+.icon-btn:hover { border-color: var(--teal); }
+
+/* 15g. Accordion: the panel slides open and the + sign turns */
+.acc-btn::after { transition: transform .3s; }
+.acc-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+.acc-panel:not([hidden]) { animation: rise .35s ease both; }
+
+/* 15h. Home hero: drifting glow shapes, staggered entrance, rotating word */
+.hero { position: relative; overflow: hidden; }
+.hero-inner { position: relative; z-index: 1; }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .45; animation: drift 14s ease-in-out infinite alternate; }
+.blob-1 { width: 360px; height: 360px; background: var(--teal); top: -120px; left: -80px; }
+.blob-2 { width: 300px; height: 300px; background: #1D4ED8; bottom: -140px; right: 10%; animation-delay: -7s; opacity: .3; }
+@keyframes drift { to { transform: translate(80px, 60px) scale(1.15); } }
+.hero-text > * { animation: rise .7s ease both; }
+.hero-text > *:nth-child(2) { animation-delay: .1s; }
+.hero-text > *:nth-child(3) { animation-delay: .2s; }
+.hero-text > *:nth-child(4) { animation-delay: .3s; }
+.next-card { animation-delay: .35s; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+.eyebrow { color: #5EEAD4 !important; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; margin: 0 0 .6rem !important; }
+#rotating-word { display: inline-block; color: #F9FAFB; transition: opacity .3s, transform .3s; }
+#rotating-word.out { opacity: 0; transform: translateY(-8px); }
+.caret { display: inline-block; width: 2px; height: 1em; background: #5EEAD4; margin-left: 4px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 15i. Live countdown boxes */
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: .8rem 0 1rem; }
+.countdown div { background: var(--navy); color: #F9FAFB; border-radius: 12px; padding: .6rem .2rem; text-align: center; }
+.countdown strong { display: block; font-size: 1.8rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: #5EEAD4; }
+.countdown span { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--sky); }
+.today { grid-column: 1 / -1; font-size: 1.6rem; font-weight: 800; color: var(--teal-dark); animation: pulse 1.4s ease-in-out infinite; }
+
+/* 15j. Stats band with count-up numbers */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-top: 0; margin-top: -1.5rem; position: relative; z-index: 2; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; text-align: center; box-shadow: 0 10px 30px rgba(11, 27, 51, .08); }
+.stat strong { display: block; font-size: 2.2rem; color: var(--link); line-height: 1.1; }
+.stat span { color: var(--muted); font-size: .9rem; }
+
+/* 15k. Question of the day: green for right, red shake for wrong */
+.qotd { max-width: none; }
+.qotd-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .7rem; }
+.option.correct { border-color: #16A34A; background: #DCFCE7; color: #14532D; font-weight: 700; animation: pop .35s ease; }
+.option.wrong { border-color: #DC2626; background: #FEE2E2; color: #7F1D1D; animation: shake .4s ease; }
+.option:disabled { cursor: default; }
+.qotd-result { margin-top: 1rem; }
+@keyframes pop { 50% { transform: scale(1.04); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* 15l. Entry Tests: cards pop in each time the filter shows them */
+#test-grid .test-card { animation: pop-in .35s ease both; }
+@keyframes pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+#search { transition: border-color .2s, box-shadow .2s; }
+#search:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .18); outline: none; }
+
+/* 15m. Test Dates: timeline line with dots; dates within 14 days pulse */
+#date-list { position: relative; padding-left: 1.6rem; }
+#date-list::before { content: ""; position: absolute; left: .45rem; top: .5rem; bottom: .5rem; width: 2px; background: var(--line); }
+#date-list .date-row { position: relative; }
+#date-list .date-row::before { content: ""; position: absolute; left: -1.45rem; top: 1.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--line); border: 2px solid var(--bg); }
+#date-list .date-row.soon::before { background: var(--teal); animation: ring 1.8s ease-out infinite; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, .6); } 100% { box-shadow: 0 0 0 12px rgba(13, 148, 136, 0); } }
+@keyframes pulse { 50% { opacity: .55; } }
+
+/* 15n. Quiz: score ring, timer warning */
+.result-card { text-align: center; }
+.result-card h3 { margin-top: 1rem; }
+.result-card ul { text-align: left; display: inline-block; }
+.result-card .row { justify-content: center; }
+/* conic-gradient colours --p percent of the circle teal and the rest grey */
+.score-ring { --p: 0; width: 140px; height: 140px; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--teal) calc(var(--p) * 1%), var(--line) 0); }
+.score-ring span { width: 108px; height: 108px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; color: var(--link); }
+.timer.warn { color: #DC2626; animation: pulse 1s ease-in-out infinite; }
+[data-theme="dark"] .timer.warn { color: #FCA5A5; }
+
+/* 15o. Confetti pieces (created by confetti() in effects.js) */
+.confetti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 50; border-radius: 2px; pointer-events: none; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+
+/* 15p. Calculator: breakdown bar fills from the left */
+.agg-bar { display: flex; height: 14px; border-radius: 9px; overflow: hidden; background: var(--line); margin: .6rem 0 1rem; }
+.agg-bar span { width: var(--w); animation: grow 1s ease both; transform-origin: left; }
+@keyframes grow { from { transform: scaleX(0); } }
+.part-test { background: var(--teal); }
+.part-hssc { background: #38BDF8; }
+.part-ssc { background: #F59E0B; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .3rem; }
+
+/* 15q. About: initials avatars; form errors shake */
+.avatar { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; margin-bottom: .8rem; background: linear-gradient(135deg, var(--teal), var(--navy)); color: #fff; font-weight: 800; transition: transform .3s; }
+.team-card:hover .avatar { transform: rotate(-8deg) scale(1.08); }
+[aria-invalid="true"] { border-color: #DC2626; animation: shake .4s ease; }
+
+/* 15r. 404 page: the middle 0 bounces */
+.big-404 { font-size: clamp(5rem, 18vw, 9rem); font-weight: 800; color: var(--link); line-height: 1; margin-bottom: 1rem; }
+.big-404 span { display: inline-block; animation: bounce 1.6s ease-in-out infinite; }
+@keyframes bounce { 50% { transform: translateY(-18px); } }
+
+/* 15s. Small screens */
+@media (max-width: 700px) {
+  .stats { grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+  .qotd-options { grid-template-columns: 1fr; }
+  .countdown strong { font-size: 1.5rem; }
+  .blob { display: none; }
+}

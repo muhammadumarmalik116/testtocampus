@@ -46,8 +46,12 @@
 
   <main id="main">
     <section class="hero">
+      <!-- Two soft glowing shapes that drift slowly behind the hero (pure CSS, see style.css section 15) -->
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div>
+        <div class="hero-text">
+          <p class="eyebrow">Preparing for <span id="rotating-word">MDCAT</span><span class="caret" aria-hidden="true"></span></p>
           <h1>Every entry test.<br><span>One clear path to campus.</span></h1>
           <p>Find Pakistan's major university entry tests, track dates, practise with quizzes and prepare with confidence.</p>
           <form class="search-form" action="tests.html">
@@ -57,12 +61,25 @@
         </div>
         <aside class="next-card" aria-live="polite">
           <p class="muted">Next on the calendar</p>
-          <div class="big-number" id="next-days">–</div>
-          <p class="muted" id="next-unit">days to go</p>
+          <!-- Live countdown: home.js updates these four numbers every second -->
+          <div class="countdown" id="countdown">
+            <div><strong id="cd-days">–</strong><span>days</span></div>
+            <div><strong id="cd-hours">–</strong><span>hours</span></div>
+            <div><strong id="cd-mins">–</strong><span>mins</span></div>
+            <div><strong id="cd-secs">–</strong><span>secs</span></div>
+          </div>
           <h2 id="next-title">Loading…</h2>
           <p class="muted" id="next-date"></p>
         </aside>
       </div>
+    </section>
+
+    <!-- Numbers count up from 0 when they scroll into view (effects.js, part 2) -->
+    <section class="container stats">
+      <div class="stat"><strong data-count="0" id="stat-tests">0</strong><span>entry tests covered</span></div>
+      <div class="stat"><strong data-count="0" id="stat-questions">0</strong><span>practice questions</span></div>
+      <div class="stat"><strong data-count="0" id="stat-dates">0</strong><span>upcoming dates</span></div>
+      <div class="stat"><strong data-count="4">0</strong><span>fields of study</span></div>
     </section>
 
     <section class="container">
@@ -70,6 +87,12 @@
       <p class="muted" id="home-note"></p>
       <div id="home-dates"></div>
       <a class="btn outline" href="dates.html">See all dates</a>
+    </section>
+
+    <section class="container">
+      <h2>Question of the day</h2>
+      <!-- home.js picks one practice question per day; the student clicks an answer and gets instant feedback -->
+      <div class="card qotd" id="qotd"></div>
     </section>
 
     <section class="container">
@@ -90,7 +113,9 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/questions.js"></script>
   <script src="js/home.js"></script>
 </body>
 </html>

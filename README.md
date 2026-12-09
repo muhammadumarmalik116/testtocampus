@@ -9,12 +9,13 @@ Live link: https://muhammadumarmalik116.github.io/testtocampus/
 - Aggregate calculator
 - Practice, timed mock and mistake-review quizzes with progress history
 - Prep notes, light and dark themes, mobile layout
+- Animations: scroll reveal, count-up numbers, page transitions, live countdown, question of the day, score ring, confetti, toasts (js/effects.js and section 15 of css/style.css)
 
 ## Team and files
 | Member | Role | Files |
 |---|---|---|
 | Muhammad Umar Malik | Team Lead and Lead Developer | index.html, js/main.js, js/home.js, js/tests.js, js/test.js, js/quiz.js, calculator.html, js/calculator.js, 404.html |
-| Farzeen Mumtaz | UI/UX Designer and CSS Developer | css/style.css, images/ |
+| Farzeen Mumtaz | UI/UX Designer and CSS Developer | css/style.css, js/effects.js, images/ |
 | Talha Qureshi | HTML Developer and Content Writer | tests.html, test.html, dates.html, js/data.js, js/dates.js |
 | Areeba Khalid | Documentation Lead | prep.html, README.md, project report |
 | Aneeqa Munir | Quiz Content Developer and QA Tester | js/questions.js, quizzes.html, about.html, js/contact.js |

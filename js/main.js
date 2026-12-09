@@ -13,7 +13,7 @@ const themeButton = document.querySelector("#theme-btn");
 
 function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  themeButton.textContent = theme === "dark" ? "Light" : "Dark";
+  themeButton.textContent = theme === "dark" ? "☀ Light" : "☾ Dark";
 }
 // The <head> script already chose the theme; here we only set the button label.
 setTheme(document.documentElement.getAttribute("data-theme"));
@@ -21,7 +21,10 @@ setTheme(document.documentElement.getAttribute("data-theme"));
 themeButton.addEventListener("click", () => {
   const current = document.documentElement.getAttribute("data-theme");
   const next = current === "dark" ? "light" : "dark";
+  // "theme-fade" turns on a short colour transition, so the switch glides instead of blinking
+  document.documentElement.classList.add("theme-fade");
   setTheme(next);
+  setTimeout(() => document.documentElement.classList.remove("theme-fade"), 500);
   saveItem("theme", next);
 });
 

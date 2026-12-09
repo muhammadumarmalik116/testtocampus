@@ -93,6 +93,9 @@ function tick() {
   if (Date.now() >= endTime) return showResult();
   const clock = box.querySelector("#clock");
   if (clock) clock.textContent = timeText();
+  // Last 5 minutes: the clock turns red and pulses (CSS class "warn")
+  const timer = box.querySelector(".timer");
+  if (timer) timer.classList.toggle("warn", endTime - Date.now() < 5 * 60 * 1000);
 }
 
 function showQuestion() {
@@ -103,7 +106,7 @@ function showQuestion() {
 
   box.innerHTML = `<div class="card quiz-box">
     <p class="muted">${QUIZZES[quizKey].name} · ${MODE_NAMES[mode]} · ${item.s} · Question ${current + 1} of ${total}</p>
-    ${mock ? `<p class="timer">Time left: <strong id="clock">${timeText()}</strong></p>` : ""}
+    ${mock ? `<p class="timer ${endTime - Date.now() < 5 * 60 * 1000 ? "warn" : ""}">Time left: <strong id="clock">${timeText()}</strong></p>` : ""}
     <div class="progress"><div style="width:${((current + 1) / total) * 100}%"></div></div>
     <h2>${item.q}</h2>
     ${item.o.map((text, i) => `<button class="option ${answers[current] === i ? "selected" : ""}" aria-pressed="${answers[current] === i}" data-i="${i}">${text}</button>`).join("")}
@@ -185,9 +188,16 @@ function showResult() {
       <p class="muted">${item.e}</p>
     </div>`).join("");
 
+  // A message that matches the score
+  const percent = Math.round((score / total) * 100);
+  const message = percent >= 80 ? "Excellent work!" : percent >= 50 ? "Good effort, keep going." : "Keep practising, you will get there.";
+
   box.innerHTML = `<div class="quiz-box">
-    <div class="card">
+    <div class="card result-card">
+      <!-- Score ring: a conic-gradient circle; quiz.js grows --p from 0 to the score -->
+      <div class="score-ring" style="--p:0"><span id="ring-text">0%</span></div>
       <h2>${QUIZZES[quizKey].name}: you scored ${score} / ${total}</h2>
+      <p class="muted">${message}</p>
       <h3>By subject</h3><ul>${bySubject}</ul>
       <div class="row">
         <button class="btn" id="retry">Try again</button>
@@ -200,6 +210,24 @@ function showResult() {
   box.querySelector("#retry").addEventListener("click", () => startQuiz(quizKey, mode));
   box.querySelector("#menu").addEventListener("click", showMenu);
   window.scrollTo(0, 0);
+  animateRing(percent);
+  if (percent >= 80) confetti();   // celebrate a high score (effects.js)
+}
+
+// Fill the score ring step by step, from 0% up to the student's percentage
+function animateRing(percent) {
+  const ring = box.querySelector(".score-ring");
+  const text = box.querySelector("#ring-text");
+  let shown = reduceMotion ? percent : 0;
+  function step() {
+    ring.style.setProperty("--p", shown);   // CSS reads --p to colour that much of the circle
+    text.textContent = shown + "%";
+    if (shown < percent) {
+      shown++;
+      requestAnimationFrame(step);
+    }
+  }
+  step();
 }
 
 showMenu();

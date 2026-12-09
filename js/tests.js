@@ -35,6 +35,7 @@ function filterTests() {
     if (visible) shown++;
   });
   noResult.hidden = shown > 0;
+  document.querySelector("#result-count").textContent = "Showing " + shown + " of " + TESTS.length + " tests";
 }
 
 function showCompare() {
@@ -55,7 +56,7 @@ grid.addEventListener("change", (event) => {
   if (!box) return;
   if (box.checked && compareIds.length === 3) {
     box.checked = false;
-    alert("You can compare up to three tests.");
+    showToast("You can compare up to three tests.");
     return;
   }
   compareIds = box.checked ? [...compareIds, box.dataset.compare] : compareIds.filter((id) => id !== box.dataset.compare);
@@ -68,6 +69,7 @@ grid.addEventListener("click", (event) => {
   if (!star) return;
   const id = star.dataset.star;
   toggleMyTest(id);
+  showToast(myTests().includes(id) ? "Saved to My tests" : "Removed from My tests");
   const parent = star.parentElement;
   star.outerHTML = starButton(id);
   parent.querySelector("[data-star]").focus();
@@ -75,6 +77,13 @@ grid.addEventListener("click", (event) => {
 });
 
 searchBox.addEventListener("input", filterTests);
+// Keyboard shortcut: press "/" anywhere on the page to jump into the search box
+document.addEventListener("keydown", (event) => {
+  if (event.key === "/" && document.activeElement !== searchBox) {
+    event.preventDefault();
+    searchBox.focus();
+  }
+});
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
     chips.forEach((c) => c.classList.remove("active"));
