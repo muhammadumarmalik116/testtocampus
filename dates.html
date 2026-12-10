@@ -39,8 +39,16 @@
         <li><a href="calculator.html">Calculator</a></li>
         <li><a href="about.html">About & Contact</a></li>
       </ul>
-      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
-      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <!-- Theme button: both icons are in the HTML. CSS shows the moon in light mode and the sun in dark mode. -->
+      <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch light / dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
+      <!-- Menu button (phones only): three lines when closed, an X when open (CSS reads aria-expanded) -->
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -61,10 +69,48 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p><strong>Test to Campus</strong>: a first-semester AICT student project.</p>
-      <p>Not an official website of any university or testing body. Always confirm dates and rules on the official source.</p>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <!-- Column 1: logo and one line about the site -->
+      <div class="footer-brand">
+        <a href="index.html"><img src="images/logo-dark-bg.svg" alt="Test to Campus" width="528" height="100"></a>
+        <p>Pakistan's university entry tests in one place: dates, practice quizzes, study material and a merit calculator.</p>
+      </div>
+      <!-- Columns 2 and 3: links to our own pages -->
+      <nav aria-label="Footer: explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tests.html">Entry Tests</a></li>
+          <li><a href="dates.html">Test Dates</a></li>
+          <li><a href="about.html">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer: prepare">
+        <h3>Prepare</h3>
+        <ul>
+          <li><a href="quizzes.html">Practice Quizzes</a></li>
+          <li><a href="prep.html">Books &amp; PDFs</a></li>
+          <li><a href="calculator.html">Merit Calculator</a></li>
+        </ul>
+      </nav>
+      <!-- Column 4: official websites (open in a new tab) -->
+      <nav aria-label="Footer: official sources">
+        <h3>Official sources</h3>
+        <ul>
+          <li><a href="https://pmdc.pk" target="_blank" rel="noopener">PMDC (MDCAT)</a></li>
+          <li><a href="https://ecat.uet.edu.pk/General/Ecat" target="_blank" rel="noopener">UET (ECAT)</a></li>
+          <li><a href="https://ugadmissions.nust.edu.pk" target="_blank" rel="noopener">NUST (NET)</a></li>
+          <li><a href="https://nu.edu.pk/Admissions/Schedule" target="_blank" rel="noopener">FAST-NUCES</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- Bottom bar: copyright and disclaimer -->
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Test to Campus &middot; A first-semester AICT student project.</p>
+        <p>Not an official website of any university or testing body. Always confirm dates and rules on the official source.</p>
+      </div>
     </div>
   </footer>
 
