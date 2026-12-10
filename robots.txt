@@ -1,0 +1,6 @@
+# robots.txt: tells search engine robots what they may read.
+# "User-agent: *" means every robot. "Allow: /" means every page.
+User-agent: *
+Allow: /
+
+Sitemap: https://muhammadumarmalik116.github.io/testtocampus/sitemap.xml

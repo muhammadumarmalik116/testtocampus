@@ -6,7 +6,9 @@ const detail = document.querySelector("#test-detail");
 function showDetail() {
   const dates = upcomingEvents().filter((e) => e.testId === test.id);
   const parts = [["Eligibility", "eligibility"], ["Test pattern", "pattern"], ["Marking", "marking"], ["Fee", "fee"], ["How to apply", "apply"], ["Merit formula", "merit"]];
+  // The hidden h2 keeps the heading order h1 > h2 > h3 for screen readers (Lighthouse checks this)
   detail.innerHTML = `
+    <h2 class="sr-only">Key facts</h2>
     <p class="row">${starButton(test.id)}<a class="btn" href="${test.link}" target="_blank" rel="noopener">Official website</a></p>
     <div class="grid" style="margin:1.5rem 0">${parts.map(([label, key]) => `<article class="card"><h3>${label}</h3><p>${test[key]}</p></article>`).join("")}</div>
     <h2>Dates</h2>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml: a list of our pages for search engines like Google. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://muhammadumarmalik116.github.io/testtocampus/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://muhammadumarmalik116.github.io/testtocampus/tests.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://muhammadumarmalik116.github.io/testtocampus/dates.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://muhammadumarmalik116.github.io/testtocampus/quizzes.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://muhammadumarmalik116.github.io/testtocampus/prep.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://muhammadumarmalik116.github.io/testtocampus/calculator.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://muhammadumarmalik116.github.io/testtocampus/about.html</loc><lastmod>2026-12-11</lastmod></url>
+</urlset>
