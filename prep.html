@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prep Material | Test to Campus</title>
-  <meta name="description" content="Syllabus outlines, notes and study tips.">
+  <meta name="description" content="Official syllabi, free PDFs, books and notes for MDCAT, ECAT, NUST NET and FAST.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Prep Material | Test to Campus">
   <meta property="og:description" content="Syllabus outlines, notes and study tips.">
@@ -39,15 +39,43 @@
         <li><a href="calculator.html">Calculator</a></li>
         <li><a href="about.html">About & Contact</a></li>
       </ul>
-      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
-      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <!-- Theme button: both icons are in the HTML. CSS shows the moon in light mode and the sun in dark mode. -->
+      <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch light / dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
+      <!-- Menu button (phones only): three lines when closed, an X when open (CSS reads aria-expanded) -->
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </nav>
   </header>
 
   <main id="main">
-    <div class="page-head"><div class="container"><h1>Prep Material</h1><p>Open a section to read it. Always compare with the official syllabus.</p></div></div>
-    <section class="container">
-      <h2 style='margin-top:2rem'>MDCAT</h2>
+    <div class="page-head"><div class="container"><h1>Prep Material</h1><p>Official syllabi, free PDFs, recommended books and quick notes for each test. Links open the official or publisher website in a new tab.</p></div></div>
+    <!-- Jump links: each chip scrolls to a test below (plain #id links, no JavaScript) -->
+    <nav class="jump-links" aria-label="Jump to a test">
+      <div class="container chips">
+        <a class="chip" href="#mdcat">MDCAT</a>
+        <a class="chip" href="#ecat">ECAT</a>
+        <a class="chip" href="#net">NUST NET</a>
+        <a class="chip" href="#fast">FAST</a>
+        <a class="chip" href="#free-books">Free textbooks</a>
+        <a class="chip" href="#advice">General advice</a>
+      </div>
+    </nav>
+    <section class="container prep-test" id="mdcat">
+      <h2>MDCAT</h2>
+      <p class="subhead">Books &amp; PDFs</p>
+      <ul class="resources">
+        <li class="resource"><span class="badge pdf">PDF</span><div><h4>MDCAT syllabus (PM&amp;DC) <span class="free">FREE</span></h4><p>Official press release with the current syllabus: 180 MCQs in 3 hours, and the pass marks.</p><a href="https://pmdc.pk/Documents/press/New%20Syllabus%20for%20MDCAT%202025.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a></div></li>
+        <li class="resource"><span class="badge pdf">PDF</span><div><h4>MDCAT Information Guide (UHS) <span class="free">FREE</span></h4><p>Official candidate guide: rules, subject weightage, scoring and how to review your answers.</p><a href="https://www.uhs.edu.pk/downloads/MDCAT-2025InformationGuide.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a></div></li>
+        <li class="resource"><span class="badge web">WEB</span><div><h4>PM&amp;DC official website <span class="free">FREE</span></h4><p>The council that runs MDCAT. Announcements, the registration portal and results appear here first.</p><a href="https://pmdc.pk" target="_blank" rel="noopener">Visit site &#8599;</a></div></li>
+        <li class="resource"><span class="badge book">BOOK</span><div><h4>Dogar's National MDCAT Guide</h4><p>Popular chapter-wise MCQ guide by Dogar Brothers (Lahore publisher) for Biology, Chemistry, Physics, English and Reasoning.</p><a href="https://newbooksnbooks.pk/products/dogar-national-federal-mcat-guide-2026" target="_blank" rel="noopener">See in store &#8599;</a></div></li>
+        <li class="resource"><span class="badge book">BOOK</span><div><h4>ILMI MDCAT guide</h4><p>Ilmi Kitab Khana's MDCAT book covering all five subjects with practice MCQs.</p><a href="https://newbooksnbooks.pk/products/ilmi-mdcat-medical-dental-college-admission-test" target="_blank" rel="noopener">See in store &#8599;</a></div></li>
+      </ul>
+      <p class="subhead">Quick notes</p>
       <button type="button" class="acc-btn" aria-expanded="false">Syllabus outline</button>
       <div class="acc-panel" hidden><ul><li>Biology (81 MCQs)</li><li>Chemistry (45)</li><li>Physics (36)</li><li>English (9)</li><li>Logical Reasoning (9)</li></ul></div>
       <button type="button" class="acc-btn" aria-expanded="false">Notes: Biology</button>
@@ -58,7 +86,16 @@
       <div class="acc-panel" hidden><ul><li>F = ma</li><li>V = IR</li><li>Kinetic energy = ½mv²</li><li>Power = work / time, unit watt.</li><li>P = VI</li><li>Frequency is measured in hertz; wave speed = frequency × wavelength.</li></ul></div>
       <button type="button" class="acc-btn" aria-expanded="false">Study tips</button>
       <div class="acc-panel" hidden><ul><li>Give Biology the most time: it carries the most marks.</li><li>There is no negative marking, so attempt every question.</li><li>Check the current PMDC syllabus before you start.</li></ul></div>
-      <h2 style='margin-top:2rem'>ECAT</h2>
+    </section>
+    <section class="container prep-test" id="ecat">
+      <h2>ECAT</h2>
+      <p class="subhead">Books &amp; PDFs</p>
+      <ul class="resources">
+        <li class="resource"><span class="badge web">WEB</span><div><h4>About ECAT (UET Lahore) <span class="free">FREE</span></h4><p>Official test page: 100 minutes, 4 marks per right answer, no negative marking, subject combinations and ID rules.</p><a href="https://ecat.uet.edu.pk/General/Ecat" target="_blank" rel="noopener">Visit site &#8599;</a></div></li>
+        <li class="resource"><span class="badge book">BOOK</span><div><h4>Hi Brain ECAT Pakistan</h4><p>ECAT guide by Ch. Muhammad Iqbal, published by Dogar Brothers, with Maths, Physics, Chemistry and English MCQs.</p><a href="https://newbooksnbooks.pk/products/dogar-hi-brain-ecat-pakistan-ch-muhammad-iqbal" target="_blank" rel="noopener">See in store &#8599;</a></div></li>
+        <li class="resource"><span class="badge book">BOOK</span><div><h4>Dogar Brothers entry-test books</h4><p>The publisher's own shop, with MDCAT and engineering entry-test books.</p><a href="https://dogar.com.pk/mdcat" target="_blank" rel="noopener">Visit shop &#8599;</a></div></li>
+      </ul>
+      <p class="subhead">Quick notes</p>
       <button type="button" class="acc-btn" aria-expanded="false">Syllabus outline</button>
       <div class="acc-panel" hidden><ul><li>English (10 questions)</li><li>Mathematics</li><li>Physics</li><li>Chemistry or Computer Science, depending on your combination</li></ul></div>
       <button type="button" class="acc-btn" aria-expanded="false">Notes: Mathematics</button>
@@ -69,7 +106,16 @@
       <div class="acc-panel" hidden><ul><li>Atomic number = number of protons.</li><li>Group 18 elements are noble gases.</li><li>Oxidation is loss of electrons; reduction is gain.</li><li>Alkanes: CₙH₂ₙ₊₂ (methane is CH₄).</li><li>pH below 7 is acidic at 25 °C.</li></ul></div>
       <button type="button" class="acc-btn" aria-expanded="false">Study tips</button>
       <div class="acc-panel" hidden><ul><li>100 questions in 100 minutes: about one minute each.</li><li>No negative marking, so leave nothing blank.</li><li>Revise formulas daily.</li></ul></div>
-      <h2 style='margin-top:2rem'>NUST NET (Engineering)</h2>
+    </section>
+    <section class="container prep-test" id="net">
+      <h2>NUST NET (Engineering)</h2>
+      <p class="subhead">Books &amp; PDFs</p>
+      <ul class="resources">
+        <li class="resource"><span class="badge web">WEB</span><div><h4>NUST undergraduate admissions <span class="free">FREE</span></h4><p>Official portal for NET registration, series dates and results.</p><a href="https://ugadmissions.nust.edu.pk" target="_blank" rel="noopener">Visit site &#8599;</a></div></li>
+        <li class="resource"><span class="badge web">WEB</span><div><h4>NUST admission policy (salient features) <span class="free">FREE</span></h4><p>How NET, SAT and ACT routes work. NUST itself says it does not sell or give prep material.</p><a href="https://nust.edu.pk/admissions/undergraduates/salient-features/" target="_blank" rel="noopener">Read policy &#8599;</a></div></li>
+        <li class="resource"><span class="badge book">BOOK</span><div><h4>Hi Brain ECAT Pakistan</h4><p>Engineering-test MCQ book. NET Engineering covers the same Maths and Physics, so it works for NET practice too.</p><a href="https://newbooksnbooks.pk/products/dogar-hi-brain-ecat-pakistan-ch-muhammad-iqbal" target="_blank" rel="noopener">See in store &#8599;</a></div></li>
+      </ul>
+      <p class="subhead">Quick notes</p>
       <button type="button" class="acc-btn" aria-expanded="false">Syllabus outline</button>
       <div class="acc-panel" hidden><ul><li>Mathematics 50%</li><li>Physics 30%</li><li>English 20%</li></ul></div>
       <button type="button" class="acc-btn" aria-expanded="false">Notes: Mathematics</button>
@@ -80,7 +126,31 @@
       <div class="acc-panel" hidden><ul><li>Practise synonyms, antonyms and sentence correction.</li><li>Use 'an' before a vowel sound: an honest man.</li><li>First conditional: if + present, will + verb.</li><li>'Since' marks a starting point; 'for' marks a length of time.</li></ul></div>
       <button type="button" class="acc-btn" aria-expanded="false">Study tips</button>
       <div class="acc-panel" hidden><ul><li>200 questions in 3 hours: under a minute each.</li><li>Practise on a screen, because many sittings are computer-based.</li><li>Other NET papers have different weightage, so check yours.</li></ul></div>
-      <h2 style="margin-top:2rem">General advice</h2>
+    </section>
+    <section class="container prep-test" id="fast">
+      <h2>FAST-NUCES Admission Test</h2>
+      <p class="subhead">Books &amp; PDFs</p>
+      <ul class="resources">
+        <li class="resource"><span class="badge web">WEB</span><div><h4>FAST-NU test pattern <span class="free">FREE</span></h4><p>Official breakdown of each section's weight for every programme. Note: FAST uses negative marking.</p><a href="https://nu.edu.pk/Admissions/TestPattern" target="_blank" rel="noopener">Visit site &#8599;</a></div></li>
+        <li class="resource"><span class="badge pdf">PDF</span><div><h4>FAST admission information (prospectus) <span class="free">FREE</span></h4><p>Admission procedure and how to apply online, from the official FAST prospectus.</p><a href="https://www.nu.edu.pk/Admissions/ProspectusUpload/Admission%20Information.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a></div></li>
+        <li class="resource"><span class="badge book">BOOK</span><div><h4>ILMI NTS / PTS / OTS guide</h4><p>General aptitude guide (analytical reasoning, IQ, English) that suits FAST's analytical section.</p><a href="https://newbooksnbooks.pk/products/ilmi-nts-pts-ots-preparatory-guide" target="_blank" rel="noopener">See in store &#8599;</a></div></li>
+      </ul>
+    </section>
+    <section class="container prep-test" id="free-books">
+      <h2>Free textbooks for every test</h2>
+      <p class="muted">Entry tests are based on the FSc (Intermediate) syllabus. These free books explain the same topics in more depth.</p>
+      <ul class="resources">
+        <li class="resource"><span class="badge web">WEB</span><div><h4>Punjab eLearn textbooks <span class="free">FREE</span></h4><p>Official Punjab government site with digital Science and Maths textbooks, Grades 1 to 12. Entry tests follow these FSc books.</p><a href="https://www.elearn.gov.pk/" target="_blank" rel="noopener">Visit site &#8599;</a></div></li>
+        <li class="resource"><span class="badge pdf">PDF</span><div><h4>OpenStax Biology 2e <span class="free">FREE</span></h4><p>Free, peer-reviewed university textbook from Rice University. Read online or download the PDF.</p><a href="https://openstax.org/details/books/biology-2e" target="_blank" rel="noopener">Get the book &#8599;</a></div></li>
+        <li class="resource"><span class="badge pdf">PDF</span><div><h4>OpenStax Chemistry 2e <span class="free">FREE</span></h4><p>Free chemistry textbook with clear worked examples. Read online or download the PDF.</p><a href="https://openstax.org/details/books/chemistry-2e" target="_blank" rel="noopener">Get the book &#8599;</a></div></li>
+        <li class="resource"><span class="badge pdf">PDF</span><div><h4>OpenStax College Physics 2e <span class="free">FREE</span></h4><p>Free physics textbook covering mechanics, waves, electricity and modern physics.</p><a href="https://openstax.org/details/books/college-physics-2e" target="_blank" rel="noopener">Get the book &#8599;</a></div></li>
+        <li class="resource"><span class="badge pdf">PDF</span><div><h4>OpenStax Precalculus 2e <span class="free">FREE</span></h4><p>Free maths textbook for functions, trigonometry and sequences: useful for ECAT and NET.</p><a href="https://openstax.org/details/books/precalculus-2e" target="_blank" rel="noopener">Get the book &#8599;</a></div></li>
+        <li class="resource"><span class="badge web">WEB</span><div><h4>Khan Academy: Calculus 1 <span class="free">FREE</span></h4><p>Free video lessons and practice on limits, derivatives and integration.</p><a href="https://www.khanacademy.org/math/calculus-1" target="_blank" rel="noopener">Start learning &#8599;</a></div></li>
+      </ul>
+      <p class="note-box"><strong>Why only these links?</strong> We link only to official websites, free and legal textbooks, and publisher or bookshop pages. We do not link to pirated PDFs of paid books.</p>
+    </section>
+    <section class="container prep-test" id="advice">
+      <h2>General advice</h2>
       <div class="grid">
         <article class="card"><h3>Plan backwards</h3><p>Start from the test date and give each week a topic list.</p></article>
         <article class="card"><h3>Practise timed</h3><p>Solve mock tests with a clock, then study every mistake.</p></article>
@@ -89,10 +159,48 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p><strong>Test to Campus</strong>: a first-semester AICT student project.</p>
-      <p>Not an official website of any university or testing body. Always confirm dates and rules on the official source.</p>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <!-- Column 1: logo and one line about the site -->
+      <div class="footer-brand">
+        <a href="index.html"><img src="images/logo-dark-bg.svg" alt="Test to Campus" width="528" height="100"></a>
+        <p>Pakistan's university entry tests in one place: dates, practice quizzes, study material and a merit calculator.</p>
+      </div>
+      <!-- Columns 2 and 3: links to our own pages -->
+      <nav aria-label="Footer: explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tests.html">Entry Tests</a></li>
+          <li><a href="dates.html">Test Dates</a></li>
+          <li><a href="about.html">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer: prepare">
+        <h3>Prepare</h3>
+        <ul>
+          <li><a href="quizzes.html">Practice Quizzes</a></li>
+          <li><a href="prep.html">Books &amp; PDFs</a></li>
+          <li><a href="calculator.html">Merit Calculator</a></li>
+        </ul>
+      </nav>
+      <!-- Column 4: official websites (open in a new tab) -->
+      <nav aria-label="Footer: official sources">
+        <h3>Official sources</h3>
+        <ul>
+          <li><a href="https://pmdc.pk" target="_blank" rel="noopener">PMDC (MDCAT)</a></li>
+          <li><a href="https://ecat.uet.edu.pk/General/Ecat" target="_blank" rel="noopener">UET (ECAT)</a></li>
+          <li><a href="https://ugadmissions.nust.edu.pk" target="_blank" rel="noopener">NUST (NET)</a></li>
+          <li><a href="https://nu.edu.pk/Admissions/Schedule" target="_blank" rel="noopener">FAST-NUCES</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- Bottom bar: copyright and disclaimer -->
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Test to Campus &middot; A first-semester AICT student project.</p>
+        <p>Not an official website of any university or testing body. Always confirm dates and rules on the official source.</p>
+      </div>
     </div>
   </footer>
 

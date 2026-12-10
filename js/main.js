@@ -13,7 +13,9 @@ const themeButton = document.querySelector("#theme-btn");
 
 function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  themeButton.textContent = theme === "dark" ? "☀ Light" : "☾ Dark";
+  // The button only shows an icon (CSS picks sun or moon from data-theme),
+  // so we update its label for screen readers: it says what a click will do.
+  themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
 }
 // The <head> script already chose the theme; here we only set the button label.
 setTheme(document.documentElement.getAttribute("data-theme"));
@@ -34,7 +36,8 @@ const navLinks = document.querySelector("#nav-links");
 
 menuButton.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", isOpen);
+  menuButton.setAttribute("aria-expanded", isOpen);   // CSS swaps the ☰ icon for an X
+  menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
 // Escape closes the mobile menu
@@ -42,6 +45,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && navLinks.classList.contains("open")) {
     navLinks.classList.remove("open");
     menuButton.setAttribute("aria-expanded", false);
+    menuButton.setAttribute("aria-label", "Open menu");
     menuButton.focus();
   }
 });

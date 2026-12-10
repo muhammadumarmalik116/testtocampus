@@ -316,3 +316,122 @@ main { animation: page-in .45s ease both; }
   .countdown strong { font-size: 1.5rem; }
   .blob { display: none; }
 }
+
+/* ================================================================
+   16. Design polish (header, footer, cards, Prep resources)
+   Added 10 Dec 2026. These rules come last, so they win over
+   the older rules above with the same selector.
+   ================================================================ */
+
+/* 16a. A few shared design values */
+:root {
+  --radius: 16px;
+  --shadow-sm: 0 2px 8px rgba(11, 27, 51, .06);
+  --shadow: 0 12px 32px rgba(11, 27, 51, .10);
+  --nav-bg: rgba(255, 255, 255, .85);
+  --tint: rgba(13, 148, 136, .10);       /* light teal wash for active / hover states */
+}
+[data-theme="dark"] {
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .25);
+  --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  --nav-bg: rgba(19, 40, 68, .85);
+  --tint: rgba(94, 234, 212, .12);
+}
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: var(--teal); color: #fff; }
+
+/* 16b. Header: frosted glass bar. backdrop-filter blurs the page behind it. */
+.navbar { background: var(--nav-bg); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); }
+.nav-inner { min-height: 72px; gap: .75rem; }
+.nav-links { gap: .15rem; }
+.nav-links a { color: var(--muted); padding: .5rem .75rem; border-radius: 10px; }
+.nav-links a:hover { background: var(--tint); color: var(--text); }
+/* The current page: teal text with a short bar underneath */
+.nav-links a[aria-current="page"] { background: var(--tint); color: var(--link); }
+.nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 18px; height: 3px; margin-left: -9px; border-radius: 3px; background: var(--teal); }
+
+/* 16c. Round icon buttons (theme and menu). SVG lines take the text colour. */
+/* Only the two buttons in the header become round; "Add to calendar" keeps its old style */
+.nav-inner .icon-btn { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; background: var(--card); box-shadow: var(--shadow-sm); }
+.nav-inner .menu-btn { display: none; }   /* the menu button only appears on small screens (16i) */
+.icon-btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s ease; }
+.nav-inner .icon-btn:hover { transform: translateY(-1px); color: var(--link); }
+.theme-btn:hover svg { transform: rotate(25deg); }
+/* Light mode shows the moon ("go dark"); dark mode shows the sun ("go light") */
+.theme-btn .icon-sun { display: none; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun { display: block; color: #FBBF24; }
+.icon-moon { fill: currentColor !important; stroke-width: 0 !important; }
+/* Menu button: three lines, or an X while the menu is open */
+.menu-btn .icon-close { display: none; }
+.menu-btn[aria-expanded="true"] .icon-menu { display: none; }
+.menu-btn[aria-expanded="true"] .icon-close { display: block; }
+
+/* 16d. Page headers (every page except Home): navy with a soft teal glow */
+.page-head { padding: 3.5rem 0 3rem; background: radial-gradient(circle at 85% 20%, rgba(13, 148, 136, .45), transparent 45%), radial-gradient(circle at 10% 110%, rgba(29, 78, 216, .35), transparent 40%), #0B1B33; }
+.page-head h1 { letter-spacing: -.02em; }
+.hero { background: linear-gradient(160deg, #0B1B33 0%, #0E2A4A 100%); }
+
+/* 16e. Section headings get a short teal-to-sky bar underneath */
+main section > h2::after { content: ""; display: block; width: 48px; height: 4px; margin-top: .5rem; border-radius: 4px; background: linear-gradient(90deg, var(--teal), var(--sky)); }
+
+/* 16f. Buttons, cards, inputs */
+.btn { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); border-color: transparent; border-radius: 12px; }
+.btn.outline { background: transparent; border-color: var(--teal); }
+.card { border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.card:hover { box-shadow: var(--shadow); }
+.stat { border-radius: var(--radius); }
+input:focus, textarea:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .18); outline: none; }
+.acc-btn { border-radius: 14px; box-shadow: var(--shadow-sm); transition: border-color .2s; }
+.acc-btn:hover, .acc-btn[aria-expanded="true"] { border-color: var(--teal); }
+.acc-btn::after { font-size: 1.2rem; line-height: 1; }
+.date-row { box-shadow: var(--shadow-sm); }
+
+/* 16g. Footer: four columns, then a bottom bar */
+.site-footer { background: #07122A; color: #A9B8CF; padding: 3.5rem 0 0; margin-top: 3rem; border-top: 4px solid var(--teal); }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; }
+.footer-brand img { height: 36px; width: auto; margin-bottom: 1rem; }
+.footer-brand p { max-width: 34ch; font-size: .92rem; }
+.site-footer h3 { color: #F9FAFB; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .9rem; }
+.site-footer ul { list-style: none; padding: 0; }
+.site-footer li { margin-bottom: .55rem; }
+.site-footer a { color: #A9B8CF; text-decoration: none; transition: color .2s; }
+.site-footer a:hover { color: #5EEAD4; }
+.footer-bottom { margin-top: 2.5rem; padding: 1.2rem 0; border-top: 1px solid #1A2C4A; font-size: .82rem; }
+.footer-bottom .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* 16h. Prep page: jump links and resource lists (books and PDFs) */
+.jump-links { position: sticky; top: 72px; z-index: 5; background: var(--bg); padding: .8rem 0; margin: 0; border-bottom: 1px solid var(--line); }
+.jump-links .chips { margin: 0 auto; }
+.jump-links .chip { text-decoration: none; }
+.prep-test { scroll-margin-top: 140px; }
+.resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; list-style: none; padding: 0; }
+.resource { display: flex; gap: .9rem; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.resource:hover { transform: translateY(-3px); border-color: var(--teal); box-shadow: var(--shadow); }
+.resource h4 { font-size: 1rem; margin-bottom: .2rem; }
+.resource p { font-size: .88rem; color: var(--muted); }
+.resource a { font-weight: 700; text-decoration: none; }
+.resource a:hover { text-decoration: underline; }
+/* The coloured square on the left says what kind of resource it is */
+.badge { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; font-size: .7rem; font-weight: 800; letter-spacing: .03em; }
+.badge.pdf { background: #FEE2E2; color: #B91C1C; }
+.badge.book { background: #FEF3C7; color: #92400E; }
+.badge.web { background: #CCFBF1; color: #0F766E; }
+.free { display: inline-block; margin-left: .3rem; padding: 0 .45rem; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: .7rem; font-weight: 800; vertical-align: middle; }
+.note-box { background: var(--tint); border: 1px solid var(--teal); border-radius: 14px; padding: 1rem 1.2rem; margin-top: 1rem; font-size: .92rem; }
+.subhead { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 1.5rem 0 .2rem; }
+
+/* 16i. Mobile */
+@media (max-width: 1000px) {
+  .nav-inner .menu-btn { display: grid; }
+  .nav-links { left: .5rem; right: .5rem; top: calc(100% + .4rem); border-radius: 16px; box-shadow: var(--shadow); background: var(--card); }
+  .nav-links a[aria-current="page"]::after { display: none; }
+  .nav-links.open { animation: rise .25s ease both; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .nav-inner .icon-btn { width: 38px; height: 38px; }
+  .jump-links { top: 68px; }
+}
