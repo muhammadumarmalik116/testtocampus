@@ -85,3 +85,15 @@ A seed script turns `js/data.js` and `js/questions.js` into SQL inserts, so ever
 ## Phase 2 (after this version)
 
 Market research recommendations, email reminders before deadlines, an automatic payment gateway once a business is registered, AI explanations.
+
+## Changes after the market research (19 Dec 2026)
+
+The market research ([report](https://claude.ai/artifact/2xrDj4LCGFhpcQ9sdJ15Hm)) changed these parts of the design. The code follows this section where it differs from the text above.
+
+- **Passes instead of subscriptions.** Pakistani students pay once per test season and there is no reliable auto-renew with manual payments. The `subscriptions` table became `entitlements`: a prepaid pass for some tests (or all), ending on a fixed date or after a number of days.
+- **Plans and prices (editable in admin):** All-tests season pass Rs 2,499 until 31 Oct 2027 (featured); MDCAT pass Rs 1,499 until 31 Oct 2027; single-test pass Rs 999 for 180 days (any test except MDCAT).
+- **Free tier:** 25 practice questions a day (Pakistan time), one free full mock per test, and the latest 10 mistakes in the notebook.
+- **Mocks follow each test's real format** (subjects, counts and time, scaled down when the bank is smaller), and results show rank and percentile among students who took that test's mock.
+- **Error reports** on every question, reviewed in admin, because answer-key mistakes were the top complaint about competitors.
+- **Payment methods:** Easypaisa, JazzCash, Raast and bank transfer. Each payment has a reference code (TTC-XXXXX), the transaction ID must be unique, and an optional screenshot is kept in private storage.
+- **Hosting:** the research recommends Supabase Pro ($25/month) before real students pay, because free projects pause after a week without visits.
