@@ -179,8 +179,11 @@ set role authenticated;
 select t.ok(not public.is_premium(), 'expired plan is not premium');
 reset role;
 
--- 10. Question of the day is public and free.
+-- 10. Question of the day is public and free; anyone can send a contact message.
 set role anon;
+select public.send_contact_message('Ali', 'ali@example.com', 'When is NET-3 this year?');
+select t.expect_error($$select public.send_contact_message('Ali', 'not-an-email', 'When is NET-3 this year?')$$, 'bad_email');
+select t.expect_error($$select count(*) from public.contact_messages$$, 'permission denied for table contact_messages');
 select t.ok((select public.question_of_the_day() ? 'correct'), 'question of the day has its answer');
 reset role;
 

@@ -101,6 +101,17 @@ create table public.question_reports (
   resolved_at timestamptz
 );
 
+-- Messages from the About & Contact form.
+create table public.contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.profiles(id) on delete set null,
+  name text not null,
+  email text not null,
+  message text not null,
+  handled boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
 -- What students can buy. test_ids empty = every test.
 -- per_test = the student picks one test at checkout (Single-Test Pass).
 -- valid_until fixes the end date (Season Pass); otherwise the pass lasts `days`.
@@ -235,6 +246,9 @@ alter table public.plans enable row level security;
 alter table public.payments enable row level security;
 alter table public.entitlements enable row level security;
 alter table public.app_settings enable row level security;
+alter table public.contact_messages enable row level security;
+create policy "admin reads messages" on public.contact_messages for all using (public.is_admin()) with check (public.is_admin());
+revoke all on public.contact_messages from anon;
 
 -- Public content: everyone reads, only admins write.
 create policy "read tests" on public.tests for select using (true);
@@ -566,6 +580,23 @@ begin
   insert into public.question_reports(question_id, user_id, reason) values (p_question, auth.uid(), reason);
 end $$;
 
+-- Contact form. Anyone may send; at most 5 messages an hour from one email address.
+create function public.send_contact_message(p_name text, p_email text, p_message text) returns void
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  n text := btrim(coalesce(p_name, ''));
+  e text := lower(btrim(coalesce(p_email, '')));
+  m text := btrim(coalesce(p_message, ''));
+begin
+  if length(n) < 2 or length(n) > 100 then raise exception 'bad_name'; end if;
+  if e !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or length(e) > 200 then raise exception 'bad_email'; end if;
+  if length(m) < 10 or length(m) > 3000 then raise exception 'bad_message'; end if;
+  if (select count(*) from public.contact_messages where email = e and created_at > now() - interval '1 hour') >= 5 then
+    raise exception 'too_many_messages';
+  end if;
+  insert into public.contact_messages(user_id, name, email, message) values (auth.uid(), n, e, m);
+end $$;
+
 -- ============================================================
 -- 6. Payments (manual: Easypaisa, JazzCash, Raast, bank transfer)
 -- ============================================================
@@ -659,7 +690,8 @@ end $$;
 
 revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function public.is_admin(), public.is_premium(), public.has_access(text),
-  public.question_of_the_day(), public.site_stats(), public.my_reference_code() to anon, authenticated;
+  public.question_of_the_day(), public.site_stats(), public.my_reference_code(),
+  public.send_contact_message(text, text, text) to anon, authenticated;
 grant execute on function
   public.my_passes(), public.start_quiz(text, text, int, text), public.get_attempt(uuid),
   public.submit_attempt(uuid, jsonb), public.attempt_result(uuid), public.my_mistakes(int),
