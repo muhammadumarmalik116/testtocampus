@@ -123,13 +123,19 @@ insert into public.questions (test_id, subject, body, options, correct, explanat
   ('net', 'English', 'Choose the correct article: He is ___ honest man.', array['an', 'a', 'the', 'no article']::text[], 0, '''Honest'' starts with a vowel sound.', true, true),
   ('net', 'English', 'Choose the antonym of ''accept''.', array['Admit', 'Receive', 'Reject', 'Agree']::text[], 2, 'Reject means refuse.', true, true);
 
--- Placeholder prices: change them in the admin page once pricing is decided.
-insert into public.plans (id, name, description, price_pkr, days, sort) values
-  ('monthly', 'Premium monthly', 'Full question bank, timed mock tests, mistake notebook and progress charts for 30 days.', 499, 30, 1),
-  ('season', 'Premium test season', 'Everything in Premium for 4 months: one full entry-test season.', 1499, 120, 2)
+-- Real paper shapes for timed mocks (from each test's published pattern; check yearly).
+update public.tests set mock_format = '{"duration_min":210,"sections":[{"subject":"Biology","count":81},{"subject":"Chemistry","count":45},{"subject":"Physics","count":36},{"subject":"English","count":9},{"subject":"Logical Reasoning","count":9}]}'::jsonb where id = 'mdcat';
+update public.tests set mock_format = '{"duration_min":100,"sections":[{"subject":"English","count":10},{"subject":"Mathematics","count":30},{"subject":"Physics","count":30},{"subject":"Chemistry","count":30}]}'::jsonb where id = 'ecat';
+update public.tests set mock_format = '{"duration_min":180,"sections":[{"subject":"Mathematics","count":100},{"subject":"Physics","count":60},{"subject":"English","count":40}]}'::jsonb where id = 'net';
+
+-- Prices from the market research (19 Dec 2026). Change them in the admin page.
+insert into public.plans (id, name, description, price_pkr, test_ids, per_test, excluded_test_ids, days, valid_until, featured, sort) values
+  ('season', 'All-Tests Season Pass', 'Every test, unlimited practice, all timed mocks, rank, analytics and mistake review for the whole 2026-27 admission season.', 2499, '{}', false, '{}', null, '2027-10-31', true, 1),
+  ('pass_mdcat', 'MDCAT Pass', 'Unlimited MDCAT practice, all MDCAT mocks, rank, analytics and mistake review until the end of the 2027 MDCAT season.', 1499, '{mdcat}', false, '{}', null, '2027-10-31', false, 2),
+  ('pass_single', 'Single-Test Pass', 'Unlimited practice, all mocks, rank, analytics and mistake review for one test of your choice, for 6 months.', 999, '{}', true, '{mdcat}', 180, null, false, 3)
 on conflict (id) do nothing;
 
 insert into public.app_settings (key, value) values
-  ('free_daily_questions', '20'),
-  ('payment_accounts', '{"easypaisa":{"title":"Easypaisa","account_name":"SET IN ADMIN","account_number":"SET IN ADMIN"},"jazzcash":{"title":"JazzCash","account_name":"SET IN ADMIN","account_number":"SET IN ADMIN"},"bank":{"title":"Bank transfer","account_name":"SET IN ADMIN","account_number":"SET IN ADMIN","bank_name":"SET IN ADMIN"}}'::jsonb)
+  ('free_daily_questions', '25'),
+  ('payment_accounts', '{"easypaisa":{"title":"Easypaisa","account_name":"SET IN ADMIN","account_number":"SET IN ADMIN"},"jazzcash":{"title":"JazzCash","account_name":"SET IN ADMIN","account_number":"SET IN ADMIN"},"raast":{"title":"Raast","account_name":"SET IN ADMIN","account_number":"SET IN ADMIN (Raast ID)"},"bank":{"title":"Bank transfer","account_name":"SET IN ADMIN","account_number":"SET IN ADMIN","bank_name":"SET IN ADMIN"}}'::jsonb)
 on conflict (key) do nothing;

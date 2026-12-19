@@ -28,7 +28,7 @@ describe("buildSeed", () => {
 
   it("adds plans and settings", () => {
     expect(sql).toContain("'free_daily_questions'");
-    expect(sql).toContain("insert into public.plans");
+    expect(sql).toContain("insert into public.plans"); expect(sql).toContain("('season', 'All-Tests Season Pass'");
   });
 });
 
@@ -37,5 +37,12 @@ describe("option shuffling", () => {
     const sql = buildSeed(dataSrc, questionsSrc);
     const corrects = [...sql.matchAll(/::text\[\], ([0-3]), /g)].map((m) => Number(m[1]));
     expect(new Set(corrects).size).toBe(4);
+  });
+});
+
+describe("mock formats", () => {
+  it("adds the MDCAT 180-question format", () => {
+    const sql = buildSeed(dataSrc, questionsSrc);
+    expect(sql).toMatch(/update public.tests set mock_format = '.*"Biology","count":81.*'::jsonb where id = 'mdcat'/);
   });
 });
