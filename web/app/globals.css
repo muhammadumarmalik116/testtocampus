@@ -503,7 +503,7 @@ legend { font-weight: 700; padding: 0 .3rem; }
 .price-card .price small { font-size: .9rem; color: var(--muted); font-weight: 600; }
 .price-card ul { margin: .8rem 0 1.2rem; padding-left: 1.1rem; flex: 1; }
 .price-card li { margin: .35rem 0; }
-.ribbon { align-self: flex-start; background: var(--teal); color: #fff; font-size: .72rem; font-weight: 800; padding: .2rem .6rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
+.ribbon { align-self: flex-start; background: #0F766E; color: #fff; font-size: .72rem; font-weight: 800; padding: .2rem .6rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
 
 /* 17e. Checkout */
 .pay-steps { counter-reset: step; list-style: none; padding: 0; }
@@ -541,3 +541,14 @@ details.acc > summary::-webkit-details-marker { display: none; }
 details.acc[open] > summary { border-color: var(--teal); }
 details.acc[open] > summary::after { content: "−"; transform: rotate(180deg); }
 details.acc[open] > .acc-panel { animation: rise .35s ease both; }
+
+/* 17i. With sign-in links the menu has up to 9 items: switch to the drop-down menu earlier
+   so the links never wrap onto two lines on laptop screens. */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1250px) {
+  .nav-inner .menu-btn { display: grid; }
+  .nav-links { display: none; position: absolute; top: calc(100% + .4rem); left: .5rem; right: .5rem; flex-direction: column; background: var(--card); border: 1px solid var(--line); padding: .6rem; border-radius: 16px; box-shadow: var(--shadow); }
+  .nav-links.open { display: flex; animation: rise .25s ease both; }
+  .nav-links a { display: block; }
+  .nav-links a[aria-current="page"]::after { display: none; }
+}

@@ -46,7 +46,7 @@ export default async function Dashboard() {
         <div className="card kpi"><strong>{answered}</strong><span>questions answered</span></div>
         <div className="card kpi"><strong>{answered ? Math.round((correct / answered) * 100) : 0}%</strong><span>accuracy</span></div>
         <div className="card kpi"><strong>{streak}</strong><span>day streak{streak === 1 ? "" : "s"}</span></div>
-        <div className="card kpi"><strong>{passes.length ? "Pass" : "Free"}</strong><span>{passes.length ? `until ${formatDateTime(passes[0].ends_at)}` : <Link href="/pricing">See passes</Link>}</span></div>
+        <div className="card kpi"><strong>{passes.length ? "Pass" : session.premium ? "Full" : "Free"}</strong><span>{passes.length ? `until ${formatDateTime(passes[0].ends_at)}` : session.premium ? "admin access" : <Link href="/pricing">See passes</Link>}</span></div>
       </section>
 
       <section className="container dash-grid" style={{ alignItems: "start" }}>

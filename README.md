@@ -6,6 +6,8 @@ A first-semester AICT group project (submitted to Sir Muhammad Ayaz). Built with
 
 **Live site:** https://muhammadumarmalik116.github.io/testtocampus/
 
+> **New: the paid product.** The [`web/`](web/) folder holds the next version of Test to Campus, with accounts, saved progress, timed mocks and passes (Next.js + Supabase). See [web/README.md](web/README.md) to run it. The static site below stays as it is until the new one goes live.
+
 ## Quality results (11 December 2026)
 
 | Check | Result |
