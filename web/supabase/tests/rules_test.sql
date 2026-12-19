@@ -75,6 +75,8 @@ select t.ok(not exists (select 1 from q1, jsonb_array_elements(r->'questions') e
 create temp table q2 as select public.start_quiz('zz', 'practice', 10) as r;
 select t.ok((select jsonb_array_length(r->'questions') from q2) = 5, 'second quiz capped at the 5 left');
 select t.expect_error($$select public.start_quiz('zz', 'practice', 1)$$, 'daily_limit');
+select t.ok((select (public.my_daily_usage()->>'used')::int) = 20, 'daily usage shows 20 used');
+
 
 -- 4. Submitting: score, results with answers, no double submit.
 create temp table s1 as
@@ -90,6 +92,14 @@ select t.ok(public.my_streak() = 1, 'streak of one day');
 select public.report_question((select (r->'questions'->0->>'id')::uuid from q1), 'The answer key looks wrong');
 select t.expect_error(format($$select public.report_question(%L, 'x')$$, (select r->'questions'->0->>'id' from q1)), 'bad_reason');
 select t.ok((select sum(answered) from public.my_subject_stats()) = 37, 'subject stats count mock and practice answers');
+-- Practice: check one answer at once; the first answer counts; submit keeps it.
+create temp table pa as select public.answer_practice((select (r->>'attempt_id')::uuid from q2), (select (r->'questions'->0->>'id')::uuid from q2), 0) as r;
+select t.ok((select (r->>'is_correct')::boolean and r ? 'explanation' from pa), 'practice answer checked straight away');
+select t.ok((select (public.answer_practice((select (r->>'attempt_id')::uuid from q2), (select (r->'questions'->0->>'id')::uuid from q2), 3)->>'chosen')::int) = 0, 'first answer counts');
+select t.expect_error(format($$select public.answer_practice(%L, %L, 1)$$, (select r->>'attempt_id' from m0), (select r->'questions'->0->>'id' from m0)), 'bad_mode');
+create temp table s2 as select public.submit_attempt((select (r->>'attempt_id')::uuid from q2),
+  (select jsonb_agg(jsonb_build_object('question_id', e->>'id', 'chosen', 3)) from q2, jsonb_array_elements(r->'questions') e)) as r;
+select t.ok((select (r->>'score')::int from s2) = 1, 'checked practice answer kept at submit');
 -- Cannot write attempts directly or change own role.
 select t.expect_error($$insert into public.quiz_attempts(user_id, test_id, mode, question_ids) values (auth.uid(), 'zz', 'practice', '{}')$$, 'permission denied for table quiz_attempts');
 select t.expect_error($$update public.profiles set role = 'admin' where id = auth.uid()$$, 'permission denied for table profiles');

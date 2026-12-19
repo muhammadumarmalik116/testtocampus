@@ -414,7 +414,13 @@ begin
   return jsonb_build_object(
     'attempt_id', a.id, 'test_id', a.test_id, 'mode', a.mode, 'started_at', a.started_at,
     'duration_sec', a.duration_sec, 'submitted', a.submitted_at is not null,
-    'questions', public.attempt_questions(a.question_ids));
+    'questions', public.attempt_questions(a.question_ids),
+    -- Practice answers already checked, so a reloaded page shows them again.
+    'checked', case when a.mode = 'practice' then (
+      select coalesce(jsonb_object_agg(q.id, jsonb_build_object('chosen', aa.chosen, 'correct', q.correct,
+                                       'is_correct', aa.is_correct, 'explanation', q.explanation)), '{}'::jsonb)
+      from public.attempt_answers aa join public.questions q on q.id = aa.question_id
+      where aa.attempt_id = a.id) else '{}'::jsonb end);
 end $$;
 
 -- Grades a quiz once. p_answers: [{"question_id": "...", "chosen": 0..3 or null, "time_ms": 1234}].
@@ -427,6 +433,7 @@ begin
   if not found then raise exception 'not_found'; end if;
   if a.submitted_at is not null then raise exception 'already_submitted'; end if;
 
+  -- Practice answers already checked one by one (answer_practice) are kept as they are.
   insert into public.attempt_answers(attempt_id, question_id, chosen, is_correct, time_ms)
   select a.id, q.id, ans.chosen, coalesce(ans.chosen = q.correct, false), ans.time_ms
   from unnest(a.question_ids) as qid
@@ -437,7 +444,8 @@ begin
     from jsonb_array_elements(case when jsonb_typeof(p_answers) = 'array' then p_answers else '[]'::jsonb end) e
     where e->>'question_id' = qid::text
     limit 1
-  ) ans on true;
+  ) ans on true
+  on conflict (attempt_id, question_id) do nothing;
 
   update public.quiz_attempts set
     submitted_at = now(),
@@ -446,6 +454,30 @@ begin
   where id = a.id;
 
   return public.attempt_result(a.id);
+end $$;
+
+-- Practice mode: check one answer straight away and get the explanation.
+-- The first answer to a question counts; asking again returns the same result.
+create function public.answer_practice(p_attempt uuid, p_question uuid, p_chosen int, p_time_ms int default null) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  a public.quiz_attempts;
+  q public.questions;
+  saved public.attempt_answers;
+begin
+  select * into a from public.quiz_attempts where id = p_attempt and user_id = auth.uid() for update;
+  if not found then raise exception 'not_found'; end if;
+  if a.mode <> 'practice' then raise exception 'bad_mode'; end if;
+  if a.submitted_at is not null then raise exception 'already_submitted'; end if;
+  if not (p_question = any(a.question_ids)) then raise exception 'not_found'; end if;
+  if p_chosen is null or p_chosen not between 0 and 3 then raise exception 'bad_answer'; end if;
+  select * into q from public.questions where id = p_question;
+  insert into public.attempt_answers(attempt_id, question_id, chosen, is_correct, time_ms)
+  values (a.id, q.id, p_chosen, p_chosen = q.correct, case when p_time_ms between 0 and 86400000 then p_time_ms end)
+  on conflict (attempt_id, question_id) do nothing;
+  select * into saved from public.attempt_answers where attempt_id = a.id and question_id = q.id;
+  return jsonb_build_object('question_id', q.id, 'chosen', saved.chosen, 'correct', q.correct,
+                            'is_correct', saved.is_correct, 'explanation', q.explanation);
 end $$;
 
 -- The marked result of one of your submitted quizzes, with answers and explanations.
@@ -552,6 +584,26 @@ language sql stable security definer set search_path = public as $$
                  % greatest(count(*), 1)
           from public.questions where published and not is_premium)
   limit 1
+$$;
+
+-- How many practice questions the signed-in student has used today (Pakistan time).
+create function public.my_daily_usage() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'limit', coalesce((select (value #>> '{}')::int from public.app_settings where key = 'free_daily_questions'), 25),
+    'used', coalesce((select sum(cardinality(question_ids)) from public.quiz_attempts
+                      where user_id = auth.uid() and mode = 'practice'
+                        and (started_at at time zone 'Asia/Karachi')::date = (now() at time zone 'Asia/Karachi')::date), 0),
+    'free_mocks_used', coalesce((select jsonb_agg(distinct test_id) from public.quiz_attempts
+                                 where user_id = auth.uid() and mode = 'mock'), '[]'::jsonb))
+$$;
+
+-- Published questions per test and subject (free and with a pass), for the quiz page.
+create function public.question_counts()
+returns table(test_id text, subject text, free int, total int)
+language sql stable security definer set search_path = public as $$
+  select test_id, subject, count(*) filter (where not is_premium)::int, count(*)::int
+  from public.questions where published group by test_id, subject order by test_id, subject
 $$;
 
 -- Numbers for the home page.
@@ -691,9 +743,10 @@ end $$;
 revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function public.is_admin(), public.is_premium(), public.has_access(text),
   public.question_of_the_day(), public.site_stats(), public.my_reference_code(),
-  public.send_contact_message(text, text, text) to anon, authenticated;
+  public.send_contact_message(text, text, text), public.question_counts() to anon, authenticated;
 grant execute on function
-  public.my_passes(), public.start_quiz(text, text, int, text), public.get_attempt(uuid),
+  public.my_passes(), public.my_daily_usage(), public.answer_practice(uuid, uuid, int, int),
+  public.start_quiz(text, text, int, text), public.get_attempt(uuid),
   public.submit_attempt(uuid, jsonb), public.attempt_result(uuid), public.my_mistakes(int),
   public.my_subject_stats(), public.my_streak(), public.report_question(uuid, text),
   public.submit_payment(text, text, text, text, text, text),
