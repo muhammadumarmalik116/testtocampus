@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatDateTime } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
-import { resolveReport } from "../actions";
+import { dismissReport, markReportFixed } from "../actions";
 
 export default async function AdminReports() {
   const supabase = await createClient();
@@ -21,11 +21,11 @@ export default async function AdminReports() {
             <td className="actions">
               <span className={`status ${r.status}`}>{r.status}</span>
               {r.status === "open" ? (
-                <form action={resolveReport} style={{ display: "block", marginTop: ".4rem" }}>
+                <form action={markReportFixed} style={{ display: "block", marginTop: ".4rem" }}>
                   <input type="hidden" name="id" value={r.id} />
                   <input type="text" name="note" placeholder="What you changed" aria-label="Resolution note" />
-                  <button className="btn small" name="status" value="fixed">Fixed</button>{" "}
-                  <button className="btn small outline" name="status" value="dismissed">Not a mistake</button>
+                  <button className="btn small">Fixed</button>{" "}
+                  <button className="btn small outline" formAction={dismissReport}>Not a mistake</button>
                 </form>
               ) : r.resolution_note && <p className="small">{r.resolution_note}</p>}
             </td>

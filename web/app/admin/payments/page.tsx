@@ -3,7 +3,7 @@ import { getTests, testName } from "@/lib/data";
 import { formatDateTime } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { METHOD_NAMES } from "@/lib/types";
-import { refundPayment, reviewPayment } from "../actions";
+import { approvePayment, refundPayment, rejectPayment } from "../actions";
 
 const STATUSES = ["pending", "approved", "rejected", "refunded"];
 
@@ -44,11 +44,11 @@ export default async function AdminPayments({ searchParams }: { searchParams: Pr
                     {p.proof && <><br /><a href={p.proof} target="_blank" rel="noopener">Screenshot</a></>}</td>
                   <td className="actions">
                     {p.status === "pending" ? (
-                      <form action={reviewPayment}>
+                      <form action={approvePayment}>
                         <input type="hidden" name="id" value={p.id} />
                         <input type="text" name="note" placeholder="Note (optional)" aria-label="Note" />
-                        <button className="btn small" name="decision" value="approve">Approve</button>{" "}
-                        <button className="btn small danger" name="decision" value="reject">Reject</button>
+                        <button className="btn small">Approve</button>{" "}
+                        <button className="btn small danger" formAction={rejectPayment}>Reject</button>
                       </form>
                     ) : p.status === "approved" ? (
                       <form action={refundPayment}>

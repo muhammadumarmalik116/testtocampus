@@ -13,14 +13,17 @@ async function admin() {
   return supabase;
 }
 
-export async function reviewPayment(form: FormData) {
+// Each decision is its own action (on its own button), so a form can never be read the wrong way.
+async function reviewPayment(form: FormData, approve: boolean) {
   const supabase = await admin();
   const { error } = await supabase.rpc("review_payment", {
-    p_payment: String(form.get("id")), p_approve: form.get("decision") === "approve", p_note: String(form.get("note") ?? "") || null,
+    p_payment: String(form.get("id")), p_approve: approve, p_note: String(form.get("note") ?? "") || null,
   });
   if (error) throw new Error(error.message);
   revalidatePath("/admin/payments");
 }
+export async function approvePayment(form: FormData) { await reviewPayment(form, true); }
+export async function rejectPayment(form: FormData) { await reviewPayment(form, false); }
 
 export async function refundPayment(form: FormData) {
   const supabase = await admin();
@@ -47,14 +50,16 @@ export async function saveQuestion(form: FormData) {
   redirect(`/admin/questions?saved=1&test=${row.test_id}`);
 }
 
-export async function resolveReport(form: FormData) {
+async function resolveReport(form: FormData, status: "fixed" | "dismissed") {
   const supabase = await admin();
   const { error } = await supabase.from("question_reports").update({
-    status: String(form.get("status")), resolution_note: String(form.get("note") ?? ""), resolved_at: new Date().toISOString(),
+    status, resolution_note: String(form.get("note") ?? ""), resolved_at: new Date().toISOString(),
   }).eq("id", String(form.get("id")));
   if (error) throw new Error(error.message);
   revalidatePath("/admin/reports");
 }
+export async function markReportFixed(form: FormData) { await resolveReport(form, "fixed"); }
+export async function dismissReport(form: FormData) { await resolveReport(form, "dismissed"); }
 
 export async function addEvent(form: FormData) {
   const supabase = await admin();
