@@ -9,8 +9,9 @@ import ProfileForm from "./ProfileForm";
 
 export const metadata: Metadata = { title: "My account", robots: { index: false } };
 
-export default async function AccountPage() {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ paid?: string }> }) {
   const session = await requireUser("/account");
+  const { paid } = await searchParams;
   const supabase = await createClient();
   const [tests, passes, payments] = await Promise.all([
     getTests(),
@@ -23,6 +24,11 @@ export default async function AccountPage() {
   return (
     <>
       <div className="page-head"><div className="container"><h1>My account</h1><p>{session.user.email}</p></div></div>
+      {paid && (
+        <section className="container" style={{ paddingBottom: 0 }}>
+          <p className="alert ok" role="status"><strong>Payment received for checking.</strong> We will approve it soon, usually within a few hours. It shows as &ldquo;pending&rdquo; below until then.</p>
+        </section>
+      )}
       <section className="container dash-grid" style={{ alignItems: "start" }}>
         <div className="card">
           <h2>Profile</h2>

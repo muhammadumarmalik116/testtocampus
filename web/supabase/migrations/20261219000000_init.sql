@@ -9,6 +9,7 @@
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text not null default '',
+  email text not null default '',   -- copied from the login, so admins can match payments
   city text not null default '',
   target_tests text[] not null default '{}',
   role text not null default 'student' check (role in ('student', 'admin')),
@@ -177,8 +178,8 @@ create table public.app_settings (
 create function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles(id, full_name)
-  values (new.id, coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', ''));
+  insert into public.profiles(id, full_name, email)
+  values (new.id, coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', ''), coalesce(new.email, ''));
   return new;
 end $$;
 
