@@ -94,6 +94,6 @@ The market research ([report](https://claude.ai/artifact/2xrDj4LCGFhpcQ9sdJ15Hm)
 - **Plans and prices (editable in admin):** All-tests season pass Rs 2,499 until 31 Oct 2027 (featured); MDCAT pass Rs 1,499 until 31 Oct 2027; single-test pass Rs 999 for 180 days (any test except MDCAT).
 - **Free tier:** 25 practice questions a day (Pakistan time), one free full mock per test, and the latest 10 mistakes in the notebook.
 - **Mocks follow each test's real format** (subjects, counts and time, scaled down when the bank is smaller), and results show rank and percentile among students who took that test's mock.
-- **Error reports** on every question, reviewed in admin, because answer-key mistakes were the top complaint about competitors.
+- **Error reports** on every question, reviewed in admin, because the research found students worry about wrong answer keys.
 - **Payment methods:** Easypaisa, JazzCash, Raast and bank transfer. Each payment has a reference code (TTC-XXXXX), the transaction ID must be unique, and an optional screenshot is kept in private storage.
 - **Hosting:** the research recommends Supabase Pro ($25/month) before real students pay, because free projects pause after a week without visits.
