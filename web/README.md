@@ -61,4 +61,4 @@ After launch, add questions through `/admin/questions` instead of editing the se
 3. **Auth settings:** set the Site URL to the live address, and add `https://YOUR-DOMAIN/auth/callback` to the redirect URLs. Turn on the Google provider with a Google Cloud OAuth client. For email links, set up custom SMTP (for example Resend), because Supabase's built-in email is rate limited.
 4. **Netlify:** import the GitHub repo, with base directory `web` (already in `netlify.toml`). Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_SITE_URL`.
 5. Sign in, make yourself admin, and go to `/admin/settings` to enter the real Easypaisa, JazzCash, Raast and bank details (they say "SET IN ADMIN" until then) and check the prices.
-6. Add more questions. The seed only has 91 (MDCAT, ECAT and NET).
+6. Add more questions. The seed only has 90 (MDCAT 30, ECAT 30, NET 30).
