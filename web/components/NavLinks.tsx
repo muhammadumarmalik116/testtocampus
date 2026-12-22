@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  ["/", "Home"], ["/tests", "Entry Tests"], ["/dates", "Test Dates"], ["/quizzes", "Quizzes"],
-  ["/prep", "Prep Material"], ["/calculator", "Calculator"], ["/pricing", "Pricing"],
+  ["/tests", "Tests"], ["/dates", "Dates"], ["/quizzes", "Quizzes"], ["/daily", "Daily"],
+  ["/news", "News"], ["/prep", "Prep"], ["/calculator", "Calculator"], ["/pricing", "Pricing"],
 ] as const;
 
 // Main menu: marks the current page and opens as a drop-down on phones.
@@ -13,7 +13,7 @@ export default function NavLinks({ signedIn, isAdmin }: { signedIn: boolean; isA
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
-  const current = (href: string) => (href === "/" ? path === "/" : path.startsWith(href)) ? "page" : undefined;
+  const current = (href: string) => path.startsWith(href) ? "page" : undefined;
 
   return (
     <>

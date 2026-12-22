@@ -47,3 +47,6 @@ next-env.d.ts
 
 # netlify
 .netlify
+
+# Paid question banks: this repo is public, so they live outside git
+/supabase/content/

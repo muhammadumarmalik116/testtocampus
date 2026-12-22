@@ -2,23 +2,25 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ReportButton from "@/components/ReportButton";
-import type { QuizQuestion } from "@/lib/types";
+import type { QuizMode, QuizQuestion } from "@/lib/types";
 import { answerPractice, submitAttempt } from "./actions";
 
 type Checked = { chosen: number; correct: number; is_correct: boolean; explanation: string };
 type Props = {
-  attemptId: string; testName: string; mode: "practice" | "mock"; questions: QuizQuestion[];
+  attemptId: string; testName: string; mode: QuizMode; questions: QuizQuestion[];
   startedAt: string; durationSec: number | null; checked: Record<string, Checked>;
 };
 
+const LABELS: Record<QuizMode, string> = { practice: "Practice", mock: "Timed mock", review: "Smart revision", daily: "Daily challenge" };
 const LETTERS = ["A", "B", "C", "D"];
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-// Runs a quiz. Practice: each answer is checked at once with its explanation.
-// Mock: answers stay hidden until you submit or the timer reaches zero.
+// Runs a quiz. Practice and revision: each answer is checked at once with its explanation.
+// Mock and daily challenge: answers stay hidden until you submit (or the mock timer reaches zero).
 // Answers are kept in this browser too, so a reload does not lose them.
 export default function QuizRunner({ attemptId, testName, mode, questions, startedAt, durationSec, checked: initialChecked }: Props) {
   const router = useRouter();
+  const instant = mode === "practice" || mode === "review";
   const storeKey = `ttc-attempt-${attemptId}`;
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -78,7 +80,7 @@ export default function QuizRunner({ attemptId, testName, mode, questions, start
   function go(to: number) { noteTime(); setIndex(to); setError(""); }
 
   async function pick(option: number) {
-    if (mode === "mock") { setAnswers({ ...answers, [q.id]: option }); return; }
+    if (!instant) { setAnswers({ ...answers, [q.id]: option }); return; }
     if (result || busy) return;
     setBusy(true);
     noteTime();
@@ -91,7 +93,7 @@ export default function QuizRunner({ attemptId, testName, mode, questions, start
   return (
     <div className="quiz-box">
       <div className="quiz-top">
-        <p className="quiz-meta">{testName} · {mode === "mock" ? "Timed mock" : "Practice"} · Question {index + 1} of {questions.length}</p>
+        <p className="quiz-meta">{testName} · {LABELS[mode]} · Question {index + 1} of {questions.length}</p>
         {left !== null && <p className={`timer${left < 300 ? " warn" : ""}`} role="timer" aria-live="off"><strong>{clock(left)}</strong> left</p>}
       </div>
       <div className="progress" aria-hidden="true"><div style={{ width: `${(answeredCount / questions.length) * 100}%` }} /></div>
@@ -130,8 +132,8 @@ export default function QuizRunner({ attemptId, testName, mode, questions, start
           </button>
         )}
         <button type="button" className="btn" disabled={busy}
-          onClick={() => { if (mode === "practice" || answeredCount === questions.length || confirm(`You have ${questions.length - answeredCount} unanswered questions. Submit anyway?`)) submit(); }}>
-          {busy && submitted.current ? "Submitting…" : mode === "mock" ? "Submit mock" : "Finish"}
+          onClick={() => { if (instant || answeredCount === questions.length || confirm(`You have ${questions.length - answeredCount} unanswered questions. Submit anyway?`)) submit(); }}>
+          {busy && submitted.current ? "Submitting…" : mode === "mock" ? "Submit mock" : mode === "daily" ? "Submit challenge" : "Finish"}
         </button>
       </div>
 

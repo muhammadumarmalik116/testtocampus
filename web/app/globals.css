@@ -545,10 +545,58 @@ details.acc[open] > .acc-panel { animation: rise .35s ease both; }
 /* 17i. With sign-in links the menu has up to 9 items: switch to the drop-down menu earlier
    so the links never wrap onto two lines on laptop screens. */
 .nav-links a { white-space: nowrap; }
-@media (max-width: 1250px) {
+@media (max-width: 1220px) {
   .nav-inner .menu-btn { display: grid; }
   .nav-links { display: none; position: absolute; top: calc(100% + .4rem); left: .5rem; right: .5rem; flex-direction: column; background: var(--card); border: 1px solid var(--line); padding: .6rem; border-radius: 16px; box-shadow: var(--shadow); }
   .nav-links.open { display: flex; animation: rise .25s ease both; }
   .nav-links a { display: block; }
   .nav-links a[aria-current="page"]::after { display: none; }
 }
+
+/* 18. Next level: Today panel, daily challenge, smart revision, news, sharing */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+a.chip { text-decoration: none; }
+a.chip[aria-current="page"] { background: var(--teal-dark); color: #fff; border-color: var(--teal-dark); }
+.kicker { color: var(--link); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; margin: 0 0 .4rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.small, .btn.small { font-size: .85rem; }
+.btn.small { padding: .4rem .8rem; }
+
+.today-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.today-card { display: flex; gap: 1rem; align-items: center; }
+.today-card h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.today-card p { margin: 0 0 .6rem; }
+.today-icon { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--link); font-weight: 800; font-size: 1.3rem; }
+.goal-ring { --p: 0; flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--teal) calc(var(--p) * 1%), var(--line) 0); }
+.goal-ring span { width: 50px; height: 50px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: .75rem; color: var(--muted); }
+.goal-ring strong { color: var(--text); font-size: 1rem; line-height: 1; }
+
+.daily-banner { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; border-top: 4px solid var(--teal); }
+.daily-banner h2 { margin: 0 0 .4rem; }
+.daily-banner p { margin: 0; max-width: 60ch; }
+.daily-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.daily-card h2 { margin-top: 0; }
+table.leaderboard { min-width: 0; }
+table.leaderboard td:first-child { font-weight: 800; color: var(--link); width: 2.5rem; }
+table.leaderboard tr.me td { background: var(--tint); }
+
+.share-row { display: inline-flex; flex-wrap: wrap; gap: .5rem; }
+.btn.whatsapp { background: #128C4A; border-color: #128C4A; }
+
+.steps-row { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .8rem; }
+.steps-row li { display: flex; flex-direction: column; align-items: center; gap: .3rem; text-align: center; padding: 1rem; }
+.steps-row strong { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-dark); color: #fff; }
+
+.news-list { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.news-card h3 { margin: .3rem 0 .4rem; font-size: 1.1rem; }
+.news-card p { margin: 0 0 .4rem; }
+.news-meta { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.news-verified { border-left: 4px solid #15803D; }
+.news-update { border-left: 4px solid #B45309; }
+.news-rumour { border-left: 4px solid #B91C1C; }
+.news-badge { display: inline-block; border-radius: 999px; padding: .15rem .65rem; font-size: .75rem; font-weight: 800; letter-spacing: .02em; color: #fff; }
+.news-badge-verified { background: #15803D; }
+.news-badge-update { background: #B45309; }
+.news-badge-rumour { background: #B91C1C; }
+.nav-inner { width: min(1240px, 100% - 2rem); }
+.legend { list-style: none; padding: 0; display: grid; gap: .4rem; margin: 0 0 1.5rem; color: var(--muted); font-size: .9rem; }

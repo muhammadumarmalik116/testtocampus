@@ -13,7 +13,7 @@ type Stat = { test_id: string; subject: string; answered: number; correct: numbe
 export default async function Dashboard() {
   const session = await requireUser("/dashboard");
   const supabase = await createClient();
-  const [tests, events, stats, streak, passes, usage, attempts] = await Promise.all([
+  const [tests, events, stats, streak, passes, usage, attempts, today, review] = await Promise.all([
     getTests(), getUpcomingEvents(),
     supabase.rpc("my_subject_stats").then((r) => (r.data ?? []) as Stat[]),
     supabase.rpc("my_streak").then((r) => (r.data ?? 0) as number),
@@ -21,6 +21,8 @@ export default async function Dashboard() {
     supabase.rpc("my_daily_usage").then((r) => r.data as { limit: number; used: number }),
     supabase.from("quiz_attempts").select("id, test_id, mode, score, total, submitted_at").not("submitted_at", "is", null)
       .order("submitted_at", { ascending: false }).limit(10).then((r) => r.data ?? []),
+    supabase.rpc("my_today").then((r) => r.data as { answered: number; goal: number; daily_done: string[] }),
+    supabase.rpc("my_review_summary").then((r) => r.data as { due: number; learning: number; mastered: number }),
   ]);
   const profile = session.profile!;
   const targets = profile.target_tests;
@@ -47,6 +49,37 @@ export default async function Dashboard() {
         <div className="card kpi"><strong>{answered ? Math.round((correct / answered) * 100) : 0}%</strong><span>accuracy</span></div>
         <div className="card kpi"><strong>{streak}</strong><span>day streak{streak === 1 ? "" : "s"}</span></div>
         <div className="card kpi"><strong>{passes.length ? "Pass" : session.premium ? "Full" : "Free"}</strong><span>{passes.length ? `until ${formatDateTime(passes[0].ends_at)}` : session.premium ? "admin access" : <Link href="/pricing">See passes</Link>}</span></div>
+      </section>
+
+      <section className="container">
+        <h2>Today</h2>
+        <div className="today-grid">
+          <div className="card today-card">
+            <div className="goal-ring" style={{ ["--p" as string]: Math.min(100, Math.round((today.answered / Math.max(today.goal, 1)) * 100)) }}>
+              <span><strong>{today.answered}</strong>/{today.goal}</span>
+            </div>
+            <div>
+              <h3>Daily goal</h3>
+              <p className="muted small">{today.answered >= today.goal ? "Goal reached. Great work!" : `${today.goal - today.answered} more questions to reach today's goal.`} <Link href="/account">Change goal</Link></p>
+            </div>
+          </div>
+          <div className="card today-card">
+            <div className="today-icon" aria-hidden="true">{today.daily_done.length ? "✓" : "10"}</div>
+            <div>
+              <h3>Daily Challenge</h3>
+              <p className="muted small">{today.daily_done.length ? `Done for ${today.daily_done.map((id) => testName(tests, id)).join(", ")}.` : "Today's 10 questions are waiting."}</p>
+              <Link className="btn small" href="/daily">{today.daily_done.length ? "See leaderboard" : "Play now"}</Link>
+            </div>
+          </div>
+          <div className="card today-card">
+            <div className="today-icon" aria-hidden="true">{review.due}</div>
+            <div>
+              <h3>Smart revision</h3>
+              <p className="muted small">{review.due ? `${review.due} question${review.due === 1 ? "" : "s"} due today.` : `Nothing due. ${review.mastered} mastered so far.`}</p>
+              <Link className="btn small" href="/revise">{review.due ? "Revise now" : "Open revision"}</Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="container dash-grid" style={{ alignItems: "start" }}>
@@ -78,7 +111,7 @@ export default async function Dashboard() {
             <ul className="list-plain">
               {attempts.map((a) => (
                 <li key={a.id}>
-                  <span><strong>{testName(tests, a.test_id)}</strong> · {a.mode === "mock" ? "Mock" : "Practice"}<br /><span className="muted small">{formatDateTime(a.submitted_at!)}</span></span>
+                  <span><strong>{testName(tests, a.test_id)}</strong> · {({ mock: "Mock", practice: "Practice", review: "Revision", daily: "Daily challenge" } as Record<string, string>)[a.mode] ?? a.mode}<br /><span className="muted small">{formatDateTime(a.submitted_at!)}</span></span>
                   <span>{a.score}/{a.total} · <Link href={`/quiz/${a.id}`}>Review</Link></span>
                 </li>
               ))}

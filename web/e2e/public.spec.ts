@@ -5,7 +5,7 @@ test("public pages load without errors", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   for (const [path, heading] of [["/", "Every entry test."], ["/tests", "Entry Tests"], ["/tests/mdcat", "MDCAT"], ["/dates", "Test Dates"],
-    ["/prep", "Prep Material"], ["/calculator", "Aggregate Calculator"], ["/pricing", "Pricing"], ["/about", "About & Contact"], ["/quizzes", "Quizzes & Mock Tests"]]) {
+    ["/prep", "Prep Material"], ["/calculator", "Aggregate Calculator"], ["/pricing", "Pricing"], ["/about", "About & Contact"], ["/quizzes", "Quizzes & Mock Tests"], ["/daily", "Daily Challenge"], ["/news", "news"]]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(heading);
   }
@@ -49,7 +49,7 @@ test("contact form sends a message", async ({ page }) => {
 });
 
 test("signed-out visitors are sent to sign in", async ({ page }) => {
-  for (const path of ["/dashboard", "/account", "/checkout/season", "/admin", "/dashboard/mistakes"]) {
+  for (const path of ["/dashboard", "/account", "/checkout/season", "/admin", "/dashboard/mistakes", "/revise"]) {
     await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`/login\\?next=${encodeURIComponent(path).replace(/[/]/g, "%2F")}`));
   }

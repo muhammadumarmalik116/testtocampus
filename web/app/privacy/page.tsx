@@ -15,7 +15,7 @@ export default function Privacy() {
           <li>Messages you send through the contact form.</li>
         </ul>
         <h2 style={{ marginTop: "1.5rem" }}>What we do not do</h2>
-        <p>We do not sell your data and we do not show ads inside quizzes. Ranks show positions only, never other students&apos; names or emails.</p>
+        <p>We do not sell your data and we do not show ads inside quizzes. Mock test ranks show positions only. The Daily Challenge leaderboard shows your first name, the first letter of your last name and your city, if you added them, and never your email. Leave your name blank on My account to appear as &quot;Student&quot;.</p>
         <h2 style={{ marginTop: "1.5rem" }}>Where it is stored</h2>
         <p>Your data is stored with our database provider, Supabase. Sign-in is handled by Supabase Auth, or by Google if you choose Google sign-in.</p>
         <h2 style={{ marginTop: "1.5rem" }}>Your choices</h2>
