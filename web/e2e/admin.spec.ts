@@ -27,26 +27,28 @@ test("admin sets payment accounts and prices, adds a question and a date, reject
   await admin.goto("/pricing");
   await expect(admin.getByText("Rs 1,749")).toBeVisible();
 
-  // Add a question.
+  // Add a question (unique, so the test can run again on the same database).
+  const question = `The unit of power (${Date.now()}) is the:`;
   await admin.goto("/admin/questions/new");
   await admin.getByLabel("Test", { exact: true }).selectOption("ecat");
   await admin.getByLabel("Subject").fill("Physics");
-  await admin.getByLabel("Question", { exact: true }).fill("The unit of power is the:");
+  await admin.getByLabel("Question", { exact: true }).fill(question);
   for (const [i, text] of ["Joule", "Watt", "Newton", "Pascal"].entries()) await admin.getByLabel(`Option ${"ABCD"[i]}`, { exact: true }).fill(text);
   await admin.getByLabel("Option B is correct").check();
   await admin.getByLabel("Explanation").fill("Power is work per second, measured in watts.");
   await admin.getByRole("button", { name: "Save question" }).click();
   await expect(admin.getByText("Question saved.")).toBeVisible();
-  await expect(admin.getByRole("cell", { name: "The unit of power is the:" })).toBeVisible();
+  await expect(admin.getByRole("cell", { name: question })).toBeVisible();
 
-  // Add a date.
+  // Add a date (also unique).
+  const dateTitle = `ECAT registration opens (test ${Date.now()})`;
   await admin.goto("/admin/dates");
   await admin.getByLabel("Date", { exact: true }).fill("2027-02-15");
-  await admin.getByLabel("Title").fill("ECAT registration opens (test)");
+  await admin.getByLabel("Title").fill(dateTitle);
   await admin.getByRole("button", { name: "Add date" }).click();
   await admin.waitForLoadState("networkidle");
   await admin.goto("/dates");
-  await expect(admin.getByText("ECAT registration opens (test)")).toBeVisible();
+  await expect(admin.getByText(dateTitle)).toBeVisible();
 
   // A student's payment is rejected: no pass.
   const studentEmail = uniqueEmail("payer");

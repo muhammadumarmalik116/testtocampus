@@ -11,6 +11,11 @@ export default function ProfileForm({ profile, tests }: { profile: Profile; test
       <input id="full_name" name="full_name" defaultValue={profile.full_name} autoComplete="name" maxLength={100} />
       <label htmlFor="city">City</label>
       <input id="city" name="city" defaultValue={profile.city} autoComplete="address-level2" maxLength={60} />
+      <label htmlFor="daily_goal">Daily goal (questions a day)</label>
+      <select id="daily_goal" name="daily_goal" defaultValue={String(profile.daily_goal ?? 20)}>
+        {[10, 20, 30, 50, 100].map((n) => <option key={n} value={n}>{n}</option>)}
+      </select>
+      <p className="hint">Leaderboards show your first name, the first letter of your last name, and your city.</p>
       <fieldset>
         <legend>Tests I am preparing for</legend>
         <div className="check-grid">

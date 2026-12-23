@@ -7,7 +7,7 @@ export default async function AdminQuestions({ searchParams }: { searchParams: P
   const current = Math.max(1, Number(page) || 1);
   const supabase = await createClient();
   let query = supabase.from("questions").select("id, test_id, subject, topic, body, is_premium, published", { count: "exact" })
-    .order("test_id").order("subject").order("created_at").range((current - 1) * 50, current * 50 - 1);
+    .order("created_at", { ascending: false }).order("id").range((current - 1) * 50, current * 50 - 1);
   if (test) query = query.eq("test_id", test);
   if (q) query = query.ilike("body", `%${q.replace(/[%_]/g, "")}%`);
   const [tests, { data: questions, count }] = await Promise.all([getTests(), query]);
