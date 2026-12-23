@@ -4,13 +4,13 @@ import { useActionState, useState } from "react";
 import { startQuiz, type StartState } from "./actions";
 
 type Counts = { test_id: string; subject: string; free: number; total: number }[];
-type TestInfo = { id: string; name: string; hasAccess: boolean; freeMockUsed: boolean; mockMinutes: number | null; mockQuestions: number | null };
+type TestInfo = { id: string; name: string; hasAccess: boolean; freeMockUsed: boolean; mockSize: number | null; paper: number | null; mockMinutes: number | null };
 
-export default function QuizPicker({ tests, counts, initialTest, signedIn, remaining }: {
-  tests: TestInfo[]; counts: Counts; initialTest: string; signedIn: boolean; remaining: number | null;
+export default function QuizPicker({ tests, counts, initialTest, initialMode, signedIn, remaining }: {
+  tests: TestInfo[]; counts: Counts; initialTest: string; initialMode: "practice" | "mock"; signedIn: boolean; remaining: number | null;
 }) {
   const [test, setTest] = useState(tests.some((t) => t.id === initialTest) ? initialTest : tests[0]?.id ?? "");
-  const [mode, setMode] = useState<"practice" | "mock">("practice");
+  const [mode, setMode] = useState<"practice" | "mock">(initialMode);
   const [state, action, pending] = useActionState<StartState, FormData>(startQuiz, null);
   const info = tests.find((t) => t.id === test);
   const subjects = counts.filter((c) => c.test_id === test);
@@ -57,8 +57,8 @@ export default function QuizPicker({ tests, counts, initialTest, signedIn, remai
         </>
       ) : (
         <p className="hint">
-          {info?.mockQuestions ? `Follows the ${info.name} paper: up to ${info.mockQuestions} questions in ${info.mockMinutes} minutes. ` : "A timed paper from the question bank. "}
-          {info?.hasAccess ? "Your pass includes unlimited mocks with rank and percentile."
+          {info?.paper && info.mockSize ? (info.mockSize >= info.paper ? `A full ${info.name} paper: ${info.paper} questions in ${info.mockMinutes} minutes, split by subject like the real one. ` : `${info.mockSize} questions in ${info.mockMinutes} minutes, at the real ${info.name} speed (the real paper has ${info.paper}). `) : "A timed paper from the question bank. "}
+          {info?.hasAccess ? "Your pass includes unlimited mocks with rank and percentile. Each mock picks questions you have not seen before, then starts repeating."
             : info?.freeMockUsed ? "You have used your free mock for this test." : "Your first mock for each test is free (free questions only)."}
         </p>
       )}

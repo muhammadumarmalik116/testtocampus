@@ -24,10 +24,11 @@ export default async function AdminReports() {
                 <form action={markReportFixed} style={{ display: "block", marginTop: ".4rem" }}>
                   <input type="hidden" name="id" value={r.id} />
                   <input type="text" name="note" placeholder="What you changed" aria-label="Resolution note" />
+                  <label className="check small"><input type="checkbox" name="is_public" /> Show this note on the public Corrections page</label>
                   <button className="btn small">Fixed</button>{" "}
                   <button className="btn small outline" formAction={dismissReport}>Not a mistake</button>
                 </form>
-              ) : r.resolution_note && <p className="small">{r.resolution_note}</p>}
+              ) : r.resolution_note && <p className="small">{r.resolution_note}{r.is_public && " (public)"}</p>}
             </td>
           </tr>
         );

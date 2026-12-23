@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { createClient } from "./supabase/server";
 import { todayInPakistan } from "./dates";
-import type { Plan, Test, TestEvent } from "./types";
+import type { Plan, Test, TestEvent, WeeklyWindow } from "./types";
 
 // Read-only content used by the public pages. Each is cached for one request.
 export const getTests = cache(async (): Promise<Test[]> => {
@@ -29,6 +29,19 @@ export const getPlans = cache(async (): Promise<Plan[]> => {
   const supabase = await createClient();
   const { data } = await supabase.from("plans").select("*").eq("active", true).order("sort");
   return data ?? [];
+});
+
+export type SubjectCount = { test_id: string; subject: string; free: number; total: number };
+export const getCounts = cache(async (): Promise<SubjectCount[]> => {
+  const supabase = await createClient();
+  return ((await supabase.rpc("question_counts")).data ?? []) as SubjectCount[];
+});
+
+// Tests that have a weekend mock, and this weekend's dates.
+export const getWeekly = cache(async () => {
+  const supabase = await createClient();
+  const [w, t] = await Promise.all([supabase.rpc("weekly_window"), supabase.rpc("weekly_tests")]);
+  return { window: ((w.data ?? [])[0] ?? null) as WeeklyWindow | null, tests: (t.data ?? []) as { test_id: string; players: number }[] };
 });
 
 export async function getSetting<T>(key: string, fallback: T): Promise<T> {

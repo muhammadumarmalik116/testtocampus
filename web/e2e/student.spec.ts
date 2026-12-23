@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { makeAdmin, signIn, uniqueEmail } from "./helpers";
+import { makeAdmin, openPayments, signIn, uniqueEmail } from "./helpers";
 
 test("a student signs up, practises, takes the free mock, pays, and gets a pass approved", async ({ browser }) => {
   const studentEmail = uniqueEmail("student");
@@ -57,6 +57,7 @@ test("a student signs up, practises, takes the free mock, pays, and gets a pass 
   await expect(student.getByRole("link", { name: "Unlock unlimited mocks" })).toBeVisible();
 
   // Pay for the MDCAT Pass.
+  await openPayments();
   await student.goto("/checkout/pass_mdcat");
   await student.getByLabel("Easypaisa").check();
   await student.getByLabel("Transaction ID (TID)").fill(`TID${Date.now()}`);
@@ -80,7 +81,7 @@ test("a student signs up, practises, takes the free mock, pays, and gets a pass 
   const row = admin.getByRole("row").filter({ hasText: studentEmail });
   await expect(row.getByRole("link", { name: "Screenshot" })).toBeVisible();
   await row.getByRole("button", { name: "Approve" }).click();
-  await expect(admin.getByText("No pending payments.")).toBeVisible();
+  await expect(row).toHaveCount(0);
   await admin.goto("/admin/reports");
   await expect(admin.locator("h1")).toHaveText("Admin");
 

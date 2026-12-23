@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { getTest } from "@/lib/data";
+import { getTest, getWeekly } from "@/lib/data";
+import { addDays } from "@/lib/plan";
 import { createClient } from "@/lib/supabase/server";
 import QuizRunner from "./QuizRunner";
 import Result from "./Result";
@@ -19,14 +20,16 @@ export default async function QuizPage({ params }: { params: Promise<{ id: strin
   const testName = test?.name ?? attempt.test_id;
 
   if (attempt.submitted) {
-    const [{ data: result }, { data: access }] = await Promise.all([
+    const [{ data: result }, { data: access }, weekly] = await Promise.all([
       supabase.rpc("attempt_result", { p_attempt: id }),
       supabase.rpc("has_access", { p_test: attempt.test_id }),
+      attempt.mode === "weekly" ? getWeekly() : null,
     ]);
+    const answersOn = weekly?.window ? addDays(weekly.window.closes_on, 1) : undefined;
     return (
       <>
         <div className="page-head"><div className="container"><h1>Your result</h1><p>{testName}</p></div></div>
-        <section className="container"><Result r={result} testName={testName} hasAccess={Boolean(access)} /></section>
+        <section className="container"><Result r={result} testName={testName} hasAccess={Boolean(access)} answersOn={answersOn} /></section>
       </>
     );
   }

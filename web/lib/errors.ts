@@ -14,6 +14,10 @@ const MESSAGES: Record<string, string> = {
   duplicate_txn: "This transaction ID was already submitted.",
   too_many_pending: "You already have payments waiting for approval. Please wait for them to be checked.",
   forbidden: "Only admins can do that.",
+  weekly_closed: "The weekend mock is closed right now. It opens again on Friday.",
+  bad_code: "This code is not valid. It may have expired, or you may have used it already.",
+  no_account: "Nobody has signed in with that email yet. Ask them to sign in to the site once, then try again.",
+  bad_reason: "Please write what is wrong (at least 5 letters).",
   not_pending: "This payment was already reviewed.",
 };
 

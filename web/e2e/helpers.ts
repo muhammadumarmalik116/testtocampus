@@ -36,4 +36,10 @@ export async function makeAdmin(email: string) {
   if (error) throw error;
 }
 
+// Checkout stays closed until the admin has entered real account numbers.
+export async function openPayments() {
+  const { error } = await service.from("app_settings").upsert({ key: "payment_accounts", value: { easypaisa: { title: "Easypaisa", account_name: "Test to Campus", account_number: "0300 1112223" } } });
+  if (error) throw error;
+}
+
 export const uniqueEmail = (who: string) => `${who}.${Date.now()}@example.com`;

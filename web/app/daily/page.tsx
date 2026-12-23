@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Leaderboard from "@/components/Leaderboard";
 import ShareButton from "@/components/ShareButton";
 import { getSession } from "@/lib/auth";
 import { getTests } from "@/lib/data";
@@ -14,7 +15,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://testtocampus.netlify.app";
-const time = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`);
 
 // Today's challenge: one test at a time, 10 free questions, one try, ranked by score then time.
 export default async function Daily({ searchParams }: { searchParams: Promise<{ test?: string }> }) {
@@ -69,21 +69,7 @@ export default async function Daily({ searchParams }: { searchParams: Promise<{ 
 
             <div className="card">
               <h2>Today&apos;s leaderboard</h2>
-              {board.length === 0 ? <p className="muted">No one has played yet today. Be the first!</p> : (
-                <div className="table-wrap"><table className="leaderboard">
-                  <thead><tr><th scope="col">#</th><th scope="col">Student</th><th scope="col">Score</th><th scope="col">Time</th></tr></thead>
-                  <tbody>
-                    {board.map((r) => (
-                      <tr key={`${r.place}-${r.name}-${r.seconds}`} className={r.is_me ? "me" : undefined}>
-                        <td>{r.place}</td>
-                        <td>{r.name}{r.is_me && " (you)"}{r.city && <span className="muted small"> · {r.city}</span>}</td>
-                        <td>{r.score}/{r.total}</td>
-                        <td>{time(r.seconds)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table></div>
-              )}
+              <Leaderboard rows={board} empty="No one has played yet today. Be the first!" />
             </div>
           </div>
         )}

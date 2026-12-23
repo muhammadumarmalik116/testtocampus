@@ -50,6 +50,22 @@ The e2e tests sign in through Mailpit and use `SUPABASE_SERVICE_ROLE_KEY` from `
 - **Verified news** (`/news`): posted from `/admin/news` as Verified, Update or Rumour check, with a source link.
 - **Installable app**: `app/manifest.ts` and `public/sw.js`. Pages always load from the network; only build files and images are cached.
 
+- **Weekend National Mock** (`/mock`): one free, timed 40-question paper per test each week, the same for everyone, open Friday to Sunday (`weekly_mock` in `app_settings`: `first_day` 1 to 7 from Monday, and `days`). Ranks show at once; answers open when the mock closes.
+- **Study plan** (`/plan`): counts down to the student's test and picks topics by their weight in the paper and the student's own accuracy. Worked out in `lib/plan.ts`.
+- **Topics** (`/topics`): practise one topic, with accuracy for each.
+- **Sample MCQs** (`/mcqs`): public pages with free questions and answers, for students arriving from a web search.
+
+## Keeping questions right
+
+- **Teacher review** (`/review`): add a teacher in Admin, Teachers. They confirm each question or hide a wrong one, which files an error report. Confirmed questions show "Checked by a teacher". Changing a question removes the badge until it is checked again.
+- **Corrections** (`/corrections`): when you mark a report fixed, you can show your note there in public.
+- **Import** (`/admin/import`): add many questions from a CSV file. The page has a template.
+
+## Selling
+
+- **Discount codes** (`/admin/codes`): percent off, with an optional limit and end date. Share `/pricing?code=CODE`. The page shows sales per code.
+- Checkout stays closed until at least one real payment account is saved in `/admin/settings`.
+
 ## Questions and seed data
 
 `supabase/seed.sql` is generated from the old site's `js/data.js` and `js/questions.js`:
@@ -67,4 +83,4 @@ After launch, add questions through `/admin/questions` instead of editing the se
 3. **Auth settings:** set the Site URL to the live address, and add `https://YOUR-DOMAIN/auth/callback` to the redirect URLs. Turn on the Google provider with a Google Cloud OAuth client. For email links, set up custom SMTP (for example Resend), because Supabase's built-in email is rate limited.
 4. **Netlify:** import the GitHub repo, with base directory `web` (already in `netlify.toml`). Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_SITE_URL`.
 5. Sign in, make yourself admin, and go to `/admin/settings` to enter the real Easypaisa, JazzCash, Raast and bank details (they say "SET IN ADMIN" until then) and check the prices.
-6. Load the extra question bank (178 questions, all 10 tests). This repository is public, so paid question banks are kept outside git, in the project's shared files, and run once in the SQL editor.
+6. Load the extra question bank (the 178-question set and `set2`, 582 questions in all, plus `make_public_questions_free.sql`). This repository is public, so paid question banks are kept outside git, in the project's shared files, and run once in the SQL editor.

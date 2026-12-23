@@ -14,7 +14,7 @@ export default async function Header() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="logo-dark" src="/images/logo-dark-bg.svg" alt="Test to Campus" width={528} height={100} />
         </Link>
-        <NavLinks signedIn={Boolean(session)} isAdmin={session?.profile?.role === "admin"} />
+        <NavLinks signedIn={Boolean(session)} role={session?.profile?.role} />
         {session && session.premium && <span className="premium-pill" title="Premium is active">Premium</span>}
         <ThemeToggle />
       </nav>
