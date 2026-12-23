@@ -121,3 +121,24 @@ export async function markMessage(form: FormData) {
   if (error) throw new Error(error.message);
   revalidatePath("/admin/messages");
 }
+
+export async function addNews(form: FormData) {
+  const supabase = await admin();
+  const kind = String(form.get("kind"));
+  const source = String(form.get("source_url") ?? "").trim();
+  if (source && !/^https?:\/\//i.test(source)) throw new Error("The source link must start with https://");
+  const { error } = await supabase.from("news_posts").insert({
+    title: String(form.get("title") ?? "").trim(), body: String(form.get("body") ?? "").trim(),
+    kind: ["verified", "update", "rumour"].includes(kind) ? kind : "update",
+    test_id: String(form.get("test_id") ?? "") || null, source_url: source,
+  });
+  if (error) throw new Error(error.message);
+  revalidatePath("/", "layout");
+}
+
+export async function deleteNews(form: FormData) {
+  const supabase = await admin();
+  const { error } = await supabase.from("news_posts").delete().eq("id", String(form.get("id")));
+  if (error) throw new Error(error.message);
+  revalidatePath("/", "layout");
+}

@@ -1,18 +1,22 @@
 import Link from "next/link";
 import Countdown from "@/components/Countdown";
 import DateRow from "@/components/DateRow";
+import NewsCard from "@/components/NewsCard";
 import QuestionOfTheDay from "@/components/QuestionOfTheDay";
 import { getTests, getUpcomingEvents, testName } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
+import { getNews } from "@/lib/news";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function Home() {
   const supabase = await createClient();
-  const [tests, events, stats, qotd] = await Promise.all([
+  const [tests, events, stats, qotd, news, players] = await Promise.all([
     getTests(),
     getUpcomingEvents(),
     supabase.rpc("site_stats").then((r) => r.data as { tests: number; questions: number; upcoming: number } | null),
     supabase.rpc("question_of_the_day").then((r) => r.data),
+    getNews(3),
+    supabase.rpc("daily_counts").then((r) => ((r.data ?? []) as { players: number }[]).reduce((n, x) => n + x.players, 0)),
   ]);
   const next = events[0];
 
@@ -58,6 +62,25 @@ export default async function Home() {
         <Link className="btn outline" href="/dates">See all dates</Link>
       </section>
 
+      <section className="container">
+        <div className="card daily-banner">
+          <div>
+            <p className="kicker">Daily Challenge</p>
+            <h2>10 questions. Same for everyone. One try.</h2>
+            <p className="muted">New every midnight for MDCAT, ECAT, NUST NET and more. Beat your friends on today&apos;s leaderboard{players ? `: ${players} student${players === 1 ? " has" : "s have"} played today` : ""}.</p>
+          </div>
+          <Link className="btn" href="/daily">Play today&apos;s challenge</Link>
+        </div>
+      </section>
+
+      {news.length > 0 && (
+        <section className="container">
+          <h2>Verified news</h2>
+          <div className="news-list">{news.map((p) => <NewsCard key={p.id} post={p} testName={p.test_id ? testName(tests, p.test_id) : undefined} />)}</div>
+          <Link className="btn outline" href="/news">All news and rumour checks</Link>
+        </section>
+      )}
+
       {qotd && (
         <section className="container">
           <h2>Question of the day</h2>
@@ -70,6 +93,7 @@ export default async function Home() {
         <div className="grid">
           <article className="card"><h3>Free daily practice</h3><p>Up to 25 explained MCQs a day and one full mock per test, free with an account.</p><p><Link href="/quizzes">Start practising</Link></p></article>
           <article className="card"><h3>Timed mocks with rank</h3><p>Real paper formats, a timer, your percentile and your rank among students.</p><p><Link href="/pricing">See passes</Link></p></article>
+          <article className="card"><h3>Smart revision</h3><p>Every question you get wrong comes back after 1, 3, 7 and 14 days until you have mastered it.</p><p><Link href="/revise">How it works</Link></p></article>
           <article className="card"><h3>Merit calculator</h3><p>Work out your aggregate with NUST, FAST and MDCAT formulas.</p><p><Link href="/calculator">Calculate</Link></p></article>
         </div>
       </section>

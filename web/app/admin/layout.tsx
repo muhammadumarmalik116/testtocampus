@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 export const metadata = { title: "Admin", robots: { index: false } };
 
 const LINKS = [["/admin", "Overview"], ["/admin/payments", "Payments"], ["/admin/questions", "Questions"], ["/admin/reports", "Error reports"],
-  ["/admin/dates", "Dates"], ["/admin/settings", "Prices & settings"], ["/admin/messages", "Messages"]];
+  ["/admin/dates", "Dates"], ["/admin/news", "News"], ["/admin/settings", "Prices & settings"], ["/admin/messages", "Messages"]];
 
 // Every admin page: signed-out visitors go to login, students get "not found".
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

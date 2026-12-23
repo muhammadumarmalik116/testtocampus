@@ -13,7 +13,8 @@ export async function updateProfile(_prev: ProfileState, form: FormData): Promis
   const { data: tests } = await supabase.from("tests").select("id");
   const valid = new Set((tests ?? []).map((t) => t.id));
   const targets = form.getAll("target_tests").map(String).filter((id) => valid.has(id));
-  const { error } = await supabase.from("profiles").update({ full_name: fullName, city, target_tests: targets }).eq("id", user.id);
+  const goal = Math.min(200, Math.max(5, Number(form.get("daily_goal") ?? 20) || 20));
+  const { error } = await supabase.from("profiles").update({ full_name: fullName, city, target_tests: targets, daily_goal: goal }).eq("id", user.id);
   if (error) return { ok: false, message: "Could not save. Please try again." };
   revalidatePath("/", "layout");
   return { ok: true, message: "Saved." };

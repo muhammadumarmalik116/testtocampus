@@ -44,6 +44,12 @@ npm run build && npm run e2e   # browser tests (Playwright) against the local Su
 
 The e2e tests sign in through Mailpit and use `SUPABASE_SERVICE_ROLE_KEY` from `.env.local` to make a test admin, so they need the local stack running.
 
+## Study tools
+- **Smart revision** (`/revise`): a wrong answer comes back after 1, 3, 7 and 14 days, then counts as mastered. The `track_review` trigger keeps the schedule.
+- **Daily Challenge** (`/daily`): up to 10 free questions per test, the same for everyone, new at midnight Pakistan time, with a leaderboard.
+- **Verified news** (`/news`): posted from `/admin/news` as Verified, Update or Rumour check, with a source link.
+- **Installable app**: `app/manifest.ts` and `public/sw.js`. Pages always load from the network; only build files and images are cached.
+
 ## Questions and seed data
 
 `supabase/seed.sql` is generated from the old site's `js/data.js` and `js/questions.js`:
@@ -61,4 +67,4 @@ After launch, add questions through `/admin/questions` instead of editing the se
 3. **Auth settings:** set the Site URL to the live address, and add `https://YOUR-DOMAIN/auth/callback` to the redirect URLs. Turn on the Google provider with a Google Cloud OAuth client. For email links, set up custom SMTP (for example Resend), because Supabase's built-in email is rate limited.
 4. **Netlify:** import the GitHub repo, with base directory `web` (already in `netlify.toml`). Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_SITE_URL`.
 5. Sign in, make yourself admin, and go to `/admin/settings` to enter the real Easypaisa, JazzCash, Raast and bank details (they say "SET IN ADMIN" until then) and check the prices.
-6. Add more questions. The seed only has 90 (MDCAT 30, ECAT 30, NET 30).
+6. Load the extra question bank (178 questions, all 10 tests). This repository is public, so paid question banks are kept outside git, in the project's shared files, and run once in the SQL editor.
