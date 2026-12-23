@@ -4,12 +4,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  ["/tests", "Tests"], ["/dates", "Dates"], ["/quizzes", "Quizzes"], ["/daily", "Daily"],
+  ["/tests", "Tests"], ["/dates", "Dates"], ["/quizzes", "Quizzes"], ["/daily", "Daily"], ["/mock", "Weekend mock"],
   ["/news", "News"], ["/prep", "Prep"], ["/calculator", "Calculator"], ["/pricing", "Pricing"],
 ] as const;
 
 // Main menu: marks the current page and opens as a drop-down on phones.
-export default function NavLinks({ signedIn, isAdmin }: { signedIn: boolean; isAdmin: boolean }) {
+export default function NavLinks({ signedIn, role }: { signedIn: boolean; role?: string }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
@@ -24,7 +24,8 @@ export default function NavLinks({ signedIn, isAdmin }: { signedIn: boolean; isA
         {signedIn ? (
           <>
             <li><Link href="/dashboard" aria-current={current("/dashboard")}>Dashboard</Link></li>
-            {isAdmin && <li><Link href="/admin" aria-current={current("/admin")}>Admin</Link></li>}
+            {role === "reviewer" && <li><Link href="/review" aria-current={current("/review")}>Check</Link></li>}
+            {role === "admin" && <li><Link href="/admin" aria-current={current("/admin")}>Admin</Link></li>}
           </>
         ) : (
           <li className="nav-signin"><Link href="/login" aria-current={current("/login")}>Sign in</Link></li>

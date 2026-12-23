@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DateRow from "@/components/DateRow";
-import { getTest, getUpcomingEvents } from "@/lib/data";
+import { getCounts, getTest, getUpcomingEvents, getWeekly } from "@/lib/data";
+import { slug } from "@/lib/slug";
 import { FIELD_NAMES } from "@/lib/types";
 
 type Props = { params: Promise<{ id: string }> };
@@ -14,8 +15,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TestPage({ params }: Props) {
   const { id } = await params;
-  const [test, events] = await Promise.all([getTest(id), getUpcomingEvents(id)]);
+  const [test, events, counts, weekly] = await Promise.all([getTest(id), getUpcomingEvents(id), getCounts(), getWeekly()]);
   if (!test) notFound();
+  const subjects = counts.filter((c) => c.test_id === id && c.free > 0);
   const facts: [string, string][] = [
     ["Dates", test.date_note], ["Pattern", test.pattern], ["Marking", test.marking], ["Eligibility", test.eligibility],
     ["Fee", test.fee], ["How to apply", test.apply], ["Merit formula", test.merit],
@@ -35,6 +37,14 @@ export default async function TestPage({ params }: Props) {
           {test.source && <p className="muted small">Source: <a href={test.source} target="_blank" rel="noopener">{test.source}</a></p>}
         </div>
       </section>
+      {subjects.length > 0 && (
+        <section className="container">
+          <h2>Prepare for {test.name}</h2>
+          <p className="muted">Free sample MCQs with answers, by subject:</p>
+          <p className="chips">{subjects.map((c) => <Link key={c.subject} className="chip" href={`/mcqs/${test.id}/${slug(c.subject)}`}>{c.subject}</Link>)}</p>
+          <p className="row"><Link className="btn outline" href="/plan">Make a study plan</Link>{weekly.tests.some((t) => t.test_id === id) && <Link className="btn outline" href={`/mock?test=${id}`}>Free weekend mock</Link>}</p>
+        </section>
+      )}
       <section className="container">
         <h2>Upcoming dates</h2>
         {events.length ? events.map((e) => <DateRow key={e.id} e={e} testName={test.name} />)

@@ -16,6 +16,7 @@ export default function Footer() {
             <li><Link href="/dates">Test Dates</Link></li>
             <li><Link href="/news">Verified News</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
+            <li><Link href="/corrections">Corrections</Link></li>
             <li><Link href="/about">About &amp; Contact</Link></li>
           </ul>
         </nav>
@@ -24,6 +25,9 @@ export default function Footer() {
           <ul>
             <li><Link href="/quizzes">Practice Quizzes</Link></li>
             <li><Link href="/daily">Daily Challenge</Link></li>
+            <li><Link href="/mock">Weekend National Mock</Link></li>
+            <li><Link href="/mcqs">Sample MCQs</Link></li>
+            <li><Link href="/plan">Study Plan</Link></li>
             <li><Link href="/prep">Books &amp; PDFs</Link></li>
             <li><Link href="/calculator">Merit Calculator</Link></li>
             <li><Link href="/dashboard">My Dashboard</Link></li>

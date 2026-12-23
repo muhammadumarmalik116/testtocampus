@@ -39,8 +39,8 @@ export default async function AdminPayments({ searchParams }: { searchParams: Pr
                   <td>{formatDateTime(p.created_at)}</td>
                   <td>{who?.full_name || "—"}<br /><span className="small muted">{who?.email}</span></td>
                   <td>{(p.plans as { name: string } | null)?.name}{p.test_id && <><br /><span className="small">{testName(tests, p.test_id)}</span></>}</td>
-                  <td>Rs {p.amount_pkr.toLocaleString("en-PK")}<br /><span className="small">{METHOD_NAMES[p.method]}</span></td>
-                  <td><strong>{p.txn_ref}</strong><br /><span className="small">From {p.sender_account} · Code {p.reference_code}</span>
+                  <td>Rs {p.amount_pkr.toLocaleString("en-PK")}<br /><span className="small">{METHOD_NAMES[p.method]}</span>{p.promo_code && <><br /><span className="small">Code {p.promo_code}</span></>}</td>
+                  <td><strong>{p.txn_ref}</strong><br /><span className="small">From {p.sender_account} · Ref {p.reference_code}</span>
                     {p.proof && <><br /><a href={p.proof} target="_blank" rel="noopener">Screenshot</a></>}</td>
                   <td className="actions">
                     {p.status === "pending" ? (

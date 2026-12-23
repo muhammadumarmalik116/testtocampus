@@ -1,6 +1,8 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { friendlyError } from "@/lib/errors";
+import { readQuestions } from "@/lib/import";
 import { createClient } from "@/lib/supabase/server";
 
 // All admin changes. The database also checks that the caller is an admin (row-level security
@@ -54,6 +56,7 @@ async function resolveReport(form: FormData, status: "fixed" | "dismissed") {
   const supabase = await admin();
   const { error } = await supabase.from("question_reports").update({
     status, resolution_note: String(form.get("note") ?? ""), resolved_at: new Date().toISOString(),
+    is_public: status === "fixed" && form.get("is_public") === "on",
   }).eq("id", String(form.get("id")));
   if (error) throw new Error(error.message);
   revalidatePath("/admin/reports");
@@ -141,4 +144,72 @@ export async function deleteNews(form: FormData) {
   const { error } = await supabase.from("news_posts").delete().eq("id", String(form.get("id")));
   if (error) throw new Error(error.message);
   revalidatePath("/", "layout");
+}
+
+export type FormState = { ok: boolean; message: string } | null;
+
+export async function addReviewer(_prev: FormState, form: FormData): Promise<FormState> {
+  const supabase = await admin();
+  const email = String(form.get("email") ?? "").trim();
+  const { error } = await supabase.rpc("set_reviewer", { p_email: email, p_on: true });
+  if (error) return { ok: false, message: friendlyError(error) };
+  revalidatePath("/admin/team");
+  return { ok: true, message: `${email} can now check questions. Send them the link to the Check questions page.` };
+}
+
+export async function removeReviewer(form: FormData) {
+  const supabase = await admin();
+  const { error } = await supabase.rpc("set_reviewer", { p_email: String(form.get("email")), p_on: false });
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin/team");
+}
+
+export async function addCode(_prev: FormState, form: FormData): Promise<FormState> {
+  const supabase = await admin();
+  const code = String(form.get("code") ?? "").trim().toUpperCase();
+  const percent = Number(form.get("percent"));
+  if (!/^[A-Z0-9]{3,20}$/.test(code)) return { ok: false, message: "A code is 3 to 20 letters and numbers, with no spaces." };
+  if (!Number.isInteger(percent) || percent < 1 || percent > 90) return { ok: false, message: "The discount must be 1 to 90 percent." };
+  const { error } = await supabase.from("promo_codes").insert({
+    code, percent, label: String(form.get("label") ?? "").trim(),
+    max_uses: form.get("max_uses") ? Number(form.get("max_uses")) : null, expires_on: String(form.get("expires_on") ?? "") || null,
+  });
+  if (error) return { ok: false, message: error.code === "23505" ? "That code already exists." : "The code could not be saved. Check the numbers and try again." };
+  revalidatePath("/admin/codes");
+  return { ok: true, message: `Code ${code} is ready.` };
+}
+
+export async function toggleCode(form: FormData) {
+  const supabase = await admin();
+  const { error } = await supabase.from("promo_codes").update({ active: form.get("active") === "true" }).eq("code", String(form.get("code")));
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin/codes");
+}
+
+// Adds questions from a CSV file. Nothing is saved unless every row is right, and questions the
+// bank already has for that test are left out.
+export async function importQuestions(_prev: FormState, form: FormData): Promise<FormState> {
+  const supabase = await admin();
+  const { data: tests } = await supabase.from("tests").select("id");
+  const { rows, errors } = readQuestions(String(form.get("csv") ?? ""), (tests ?? []).map((t) => t.id));
+  if (errors.length) return { ok: false, message: errors.slice(0, 5).join(" ") };
+  if (!rows.length) return { ok: false, message: "There are no questions in the file." };
+  const key = (q: { test_id: string; body: string; options: string[] }) => JSON.stringify([q.test_id, q.body, q.options]);
+  const known = new Set<string>();
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase.from("questions").select("test_id, body, options").in("test_id", [...new Set(rows.map((r) => r.test_id))])
+      .order("id").range(from, from + 999);
+    if (error) return { ok: false, message: "The question bank could not be read. Please try again." };
+    data.forEach((q) => known.add(key(q)));
+    if (data.length < 1000) break;
+  }
+  const fresh = rows.filter((r) => !known.has(key(r)));
+  const published = form.get("published") === "on";
+  if (fresh.length) {
+    const { error } = await supabase.from("questions").insert(fresh.map((r) => ({ ...r, published })));
+    if (error) return { ok: false, message: "The questions could not be saved, so none were added. Please try again." };
+  }
+  revalidatePath("/admin/questions");
+  const same = rows.length - fresh.length;
+  return { ok: true, message: `${fresh.length} question${fresh.length === 1 ? "" : "s"} added${same ? `, ${same} already in the bank` : ""}.${published || !fresh.length ? "" : " They are hidden until you publish them."}` };
 }

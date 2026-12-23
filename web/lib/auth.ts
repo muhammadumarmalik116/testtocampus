@@ -28,6 +28,13 @@ export async function requireAdmin(next: string) {
   return session;
 }
 
+// For the question-checking page: teachers added as reviewers, and admins.
+export async function requireReviewer(next: string) {
+  const session = await requireUser(next);
+  if (session.profile?.role !== "admin" && session.profile?.role !== "reviewer") notFound();
+  return session;
+}
+
 // Only allow coming back to our own pages after login (never to another website).
 export function safeNext(next: string | null | undefined): string {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";

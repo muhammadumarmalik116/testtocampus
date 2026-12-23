@@ -3,20 +3,21 @@ import Countdown from "@/components/Countdown";
 import DateRow from "@/components/DateRow";
 import NewsCard from "@/components/NewsCard";
 import QuestionOfTheDay from "@/components/QuestionOfTheDay";
-import { getTests, getUpcomingEvents, testName } from "@/lib/data";
-import { formatDate } from "@/lib/dates";
+import { getTests, getUpcomingEvents, getWeekly, testName } from "@/lib/data";
+import { formatDate, formatDay } from "@/lib/dates";
 import { getNews } from "@/lib/news";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function Home() {
   const supabase = await createClient();
-  const [tests, events, stats, qotd, news, players] = await Promise.all([
+  const [tests, events, stats, qotd, news, players, weekly] = await Promise.all([
     getTests(),
     getUpcomingEvents(),
     supabase.rpc("site_stats").then((r) => r.data as { tests: number; questions: number; upcoming: number } | null),
     supabase.rpc("question_of_the_day").then((r) => r.data),
     getNews(3),
     supabase.rpc("daily_counts").then((r) => ((r.data ?? []) as { players: number }[]).reduce((n, x) => n + x.players, 0)),
+    getWeekly(),
   ]);
   const next = events[0];
 
@@ -34,6 +35,7 @@ export default async function Home() {
               <input type="search" name="q" placeholder="Search a test, e.g. NUST" aria-label="Search entry tests" />
               <button className="btn" type="submit">Search</button>
             </form>
+            <p className="hero-links"><Link href="/quizzes">Start practising free</Link><Link href="/plan">Make my study plan</Link></p>
           </div>
           <aside className="next-card" aria-live="polite">
             <p className="muted">Next on the calendar</p>
@@ -61,6 +63,19 @@ export default async function Home() {
         {events.slice(0, 4).map((e) => <DateRow key={e.id} e={e} testName={testName(tests, e.test_id)} />)}
         <Link className="btn outline" href="/dates">See all dates</Link>
       </section>
+
+      {weekly.window && weekly.tests.length > 0 && (
+        <section className="container">
+          <div className="weekend-banner">
+            <div>
+              <p className="kicker">{weekly.window.is_open ? <><span className="live-dot" aria-hidden="true" />Open until {formatDay(weekly.window.closes_on)}</> : `Opens ${formatDay(weekly.window.next_opens_on)}`}</p>
+              <h2>Weekend National Mock</h2>
+              <p>One 40-question paper for every student in Pakistan, timed like the real test. {weekly.tests.map((t) => testName(tests, t.test_id)).join(", ")}. Free.</p>
+            </div>
+            <Link className="btn" href="/mock">{weekly.window.is_open ? "Take the mock" : "See how it works"}</Link>
+          </div>
+        </section>
+      )}
 
       <section className="container">
         <div className="card daily-banner">
@@ -91,8 +106,8 @@ export default async function Home() {
       <section className="container">
         <h2>Start preparing</h2>
         <div className="grid">
-          <article className="card"><h3>Free daily practice</h3><p>Up to 25 explained MCQs a day and one full mock per test, free with an account.</p><p><Link href="/quizzes">Start practising</Link></p></article>
-          <article className="card"><h3>Timed mocks with rank</h3><p>Real paper formats, a timer, your percentile and your rank among students.</p><p><Link href="/pricing">See passes</Link></p></article>
+          <article className="card"><h3>Free daily practice</h3><p>Up to 25 explained MCQs a day and one timed mock per test, free with an account.</p><p><Link href="/quizzes">Start practising</Link></p></article>
+          <article className="card"><h3>A plan for every day</h3><p>Give us your test date. We count down and pick the topics that will gain you the most marks.</p><p><Link href="/plan">Make a plan</Link></p></article>
           <article className="card"><h3>Smart revision</h3><p>Every question you get wrong comes back after 1, 3, 7 and 14 days until you have mastered it.</p><p><Link href="/revise">How it works</Link></p></article>
           <article className="card"><h3>Merit calculator</h3><p>Work out your aggregate with NUST, FAST and MDCAT formulas.</p><p><Link href="/calculator">Calculate</Link></p></article>
         </div>

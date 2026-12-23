@@ -12,6 +12,13 @@ const WORDS: Record<string, string> = {
   bad_screenshot: "The screenshot could not be attached. Please try again.",
 };
 
+// The price with a discount code, or why the code does not work.
+export async function checkCode(plan: string, code: string): Promise<{ ok: true; code: string; percent: number; price: number } | { ok: false; message: string }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("promo_price", { p_plan: plan, p_code: code });
+  return error ? { ok: false, message: friendlyError(error) } : { ok: true, code: data.code, percent: data.percent, price: data.price };
+}
+
 export async function submitPayment(_prev: CheckoutState, form: FormData): Promise<CheckoutState> {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -33,7 +40,7 @@ export async function submitPayment(_prev: CheckoutState, form: FormData): Promi
   const { error } = await supabase.rpc("submit_payment", {
     p_plan: String(form.get("plan") ?? ""), p_method: String(form.get("method") ?? ""),
     p_txn: String(form.get("txn") ?? ""), p_sender: String(form.get("sender") ?? ""),
-    p_test: String(form.get("test") ?? "") || null, p_screenshot: screenshot,
+    p_test: String(form.get("test") ?? "") || null, p_screenshot: screenshot, p_code: String(form.get("code") ?? "") || null,
   });
   if (error) return { message: WORDS[error.message] ?? friendlyError(error) };
   redirect("/account?paid=1");
