@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ReportButton from "@/components/ReportButton";
+import ScoreRing from "@/components/ScoreRing";
 import ShareButton from "@/components/ShareButton";
 import { MODE_NAMES, type AttemptResult } from "@/lib/types";
 import { formatDay } from "@/lib/dates";
@@ -22,7 +23,7 @@ export default function Result({ r, testName, hasAccess, answersOn }: { r: Attem
   return (
     <div className="quiz-box">
       <div className="card result-card">
-        <div className="score-ring" style={{ ["--p" as string]: pct }}><span>{pct}%</span></div>
+        <ScoreRing pct={pct} />
         <h2>{r.score} out of {r.total} correct</h2>
         <p className="muted">{testName} · {MODE_NAMES[r.mode]}{(r.mode === "daily" || r.mode === "weekly") && r.seconds !== undefined ? ` · ${clock(r.seconds)}` : ""}</p>
         {r.mode === "mock" && r.rank && (

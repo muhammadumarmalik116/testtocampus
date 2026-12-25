@@ -16,6 +16,6 @@ export async function updateProfile(_prev: ProfileState, form: FormData): Promis
   const goal = Math.min(200, Math.max(5, Number(form.get("daily_goal") ?? 20) || 20));
   const { error } = await supabase.from("profiles").update({ full_name: fullName, city, target_tests: targets, daily_goal: goal }).eq("id", user.id);
   if (error) return { ok: false, message: "Could not save. Please try again." };
-  revalidatePath("/", "layout");
+  revalidatePath("/account");
   return { ok: true, message: "Saved." };
 }

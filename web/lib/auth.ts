@@ -1,15 +1,23 @@
+import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
+import { hasSessionCookie } from "./session-cookie";
 import { createClient } from "./supabase/server";
 import type { Profile } from "./types";
+export { safeNext } from "./safe-next";
 
 // The signed-in user and their profile, or null. Cached for one request.
 export const getSession = cache(async () => {
+  if (!hasSessionCookie((await cookies()).getAll().map((c) => c.name))) return null;   // signed out: no need to ask Supabase
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  // Supabase could not be reached: show "try again" instead of telling students they are signed out.
+  if (error?.name === "AuthRetryableFetchError") throw error;
   if (!user) return null;
-  const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).single<Profile>();
-  const { data: premium } = await supabase.rpc("is_premium");
+  const [{ data: profile }, { data: premium }] = await Promise.all([
+    supabase.from("profiles").select("*").eq("id", user.id).single<Profile>(),
+    supabase.rpc("is_premium"),
+  ]);
   return { user, profile, premium: Boolean(premium) || profile?.role === "admin" };
 });
 
@@ -33,9 +41,4 @@ export async function requireReviewer(next: string) {
   const session = await requireUser(next);
   if (session.profile?.role !== "admin" && session.profile?.role !== "reviewer") notFound();
   return session;
-}
-
-// Only allow coming back to our own pages after login (never to another website).
-export function safeNext(next: string | null | undefined): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
 }

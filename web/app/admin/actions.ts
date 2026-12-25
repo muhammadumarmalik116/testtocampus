@@ -48,7 +48,7 @@ export async function saveQuestion(form: FormData) {
   if (!row.subject || !row.body || row.options.some((o) => !o)) throw new Error("Fill in the subject, question and all four options.");
   const { error } = id ? await supabase.from("questions").update(row).eq("id", id) : await supabase.from("questions").insert(row);
   if (error) throw new Error(error.message);
-  revalidatePath("/admin/questions");
+  revalidatePath("/", "layout");   // question counts and samples are on public pages
   redirect(`/admin/questions?saved=1&test=${row.test_id}`);
 }
 
@@ -59,7 +59,7 @@ async function resolveReport(form: FormData, status: "fixed" | "dismissed") {
     is_public: status === "fixed" && form.get("is_public") === "on",
   }).eq("id", String(form.get("id")));
   if (error) throw new Error(error.message);
-  revalidatePath("/admin/reports");
+  revalidatePath("/", "layout");   // public corrections page
 }
 export async function markReportFixed(form: FormData) { await resolveReport(form, "fixed"); }
 export async function dismissReport(form: FormData) { await resolveReport(form, "dismissed"); }
@@ -209,7 +209,7 @@ export async function importQuestions(_prev: FormState, form: FormData): Promise
     const { error } = await supabase.from("questions").insert(fresh.map((r) => ({ ...r, published })));
     if (error) return { ok: false, message: "The questions could not be saved, so none were added. Please try again." };
   }
-  revalidatePath("/admin/questions");
+  revalidatePath("/", "layout");   // question counts and samples are on public pages
   const same = rows.length - fresh.length;
   return { ok: true, message: `${fresh.length} question${fresh.length === 1 ? "" : "s"} added${same ? `, ${same} already in the bank` : ""}.${published || !fresh.length ? "" : " They are hidden until you publish them."}` };
 }

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTests, testName } from "@/lib/data";
+import { getStats, getTests, testName } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { must, publicClient } from "@/lib/supabase/public";
 
 export const metadata: Metadata = { title: "Corrections", description: "Every mistake we have fixed in our question bank, in the open.", alternates: { canonical: "/corrections" } };
 
 type Correction = { test_id: string; subject: string; topic: string; note: string; fixed_at: string };
 
+// Built once and kept in the cache for everyone; built again every 5 minutes and after admin changes.
+export const revalidate = 300;
+
 export default async function Corrections() {
-  const supabase = await createClient();
-  const [tests, { data }, { data: stats }] = await Promise.all([getTests(), supabase.rpc("public_corrections"), supabase.rpc("site_stats")]);
+  const [tests, data, stats] = await Promise.all([getTests(), publicClient().rpc("public_corrections").then(must), getStats()]);
   const rows = (data ?? []) as Correction[];
   return (
     <>

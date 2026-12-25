@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { createClient } from "./supabase/server";
+import { must, publicClient } from "./supabase/public";
 import type { NewsPost } from "./types";
 
 export const NEWS_KINDS: Record<NewsPost["kind"], { label: string; hint: string }> = {
@@ -9,7 +9,5 @@ export const NEWS_KINDS: Record<NewsPost["kind"], { label: string; hint: string 
 };
 
 export const getNews = cache(async (limit = 50): Promise<NewsPost[]> => {
-  const supabase = await createClient();
-  const { data } = await supabase.from("news_posts").select("*").order("published_at", { ascending: false }).limit(limit);
-  return data ?? [];
+  return must(await publicClient().from("news_posts").select("*").order("published_at", { ascending: false }).limit(limit)) ?? [];
 });

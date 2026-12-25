@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DateRow from "@/components/DateRow";
-import { getCounts, getTest, getUpcomingEvents, getWeekly } from "@/lib/data";
+import KeepFresh from "@/components/KeepFresh";
+import { getCounts, getTest, getTests, getUpcomingEvents, getWeeklyCached } from "@/lib/data";
 import { slug } from "@/lib/slug";
 import { FIELD_NAMES } from "@/lib/types";
 
 type Props = { params: Promise<{ id: string }> };
+
+// Built once and kept in the cache for everyone; built again every 5 minutes and after admin changes.
+export const revalidate = 300;
+export const generateStaticParams = async () => (await getTests()).map(({ id }) => ({ id }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const test = await getTest((await params).id);
@@ -15,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TestPage({ params }: Props) {
   const { id } = await params;
-  const [test, events, counts, weekly] = await Promise.all([getTest(id), getUpcomingEvents(id), getCounts(), getWeekly()]);
+  const [test, events, counts, weekly] = await Promise.all([getTest(id), getUpcomingEvents(id), getCounts(), getWeeklyCached()]);
   if (!test) notFound();
   const subjects = counts.filter((c) => c.test_id === id && c.free > 0);
   const facts: [string, string][] = [
@@ -24,6 +29,7 @@ export default async function TestPage({ params }: Props) {
   ];
   return (
     <>
+      <KeepFresh at={Date.now()} />
       <div className="page-head"><div className="container"><h1>{test.name}</h1><p>{test.organiser}</p></div></div>
       <section className="container">
         <h2 className="sr-only">Test details</h2>

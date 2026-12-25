@@ -16,7 +16,7 @@ export default function QuestionOfTheDay({ q }: { q: Q }) {
           const state = !done ? "" : i === q.correct ? " correct" : i === picked ? " wrong" : "";
           return (
             <button key={i} type="button" className={`option${state}`} disabled={done} onClick={() => setPicked(i)}>
-              {option}
+              <span className="bubble" aria-hidden="true">{"ABCD"[i]}</span><span>{option}</span>
             </button>
           );
         })}

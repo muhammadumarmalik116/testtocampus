@@ -12,10 +12,12 @@ export const metadata: Metadata = { title: "Practice Quizzes and Mock Tests", de
 export default async function QuizzesPage({ searchParams }: { searchParams: Promise<{ test?: string; mode?: string }> }) {
   const [{ test, mode }, session, tests, counts] = await Promise.all([searchParams, getSession(), getTests(), getCounts()]);
   const supabase = await createClient();
-  const usage = session ? (await supabase.rpc("my_daily_usage")).data as { limit: number; used: number; free_mocks_used: string[] } : null;
-  const access = session ? await Promise.all(tests.map((t) => supabase.rpc("has_access", { p_test: t.id }).then((r) => Boolean(r.data)))) : [];
-  const recent = session ? (await supabase.from("quiz_attempts").select("id, test_id, mode, score, total, started_at, submitted_at")
-    .order("started_at", { ascending: false }).limit(8)).data ?? [] : [];
+  const [usage, access, recent] = session ? await Promise.all([
+    supabase.rpc("my_daily_usage").then((r) => r.data as { limit: number; used: number; free_mocks_used: string[] } | null),
+    Promise.all(tests.map((t) => supabase.rpc("has_access", { p_test: t.id }).then((r) => Boolean(r.data)))),
+    supabase.from("quiz_attempts").select("id, test_id, mode, score, total, started_at, submitted_at")
+      .order("started_at", { ascending: false }).limit(8).then((r) => r.data ?? []),
+  ]) : [null, [], []];
   const isAdmin = session?.profile?.role === "admin";
 
   const withQuestions = tests.filter((t) => counts.some((c) => c.test_id === t.id));
