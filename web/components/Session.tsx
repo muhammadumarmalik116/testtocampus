@@ -1,5 +1,6 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
+import { pageSetup } from "@/lib/page-setup";
 
 export type Me = { signedIn: false } | { signedIn: true; role: string; premium: boolean; tests: string[] };
 const Context = createContext<Me | null>(null);
@@ -11,6 +12,7 @@ export const useMe = () => useContext(Context);
 // The script in the page head has already set data-auth from the login cookie, which stops the menu flashing.
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
+  useLayoutEffect(pageSetup, []);
   useEffect(() => {
     const root = document.documentElement;
     if (root.dataset.auth !== "in") { setMe({ signedIn: false }); return; }

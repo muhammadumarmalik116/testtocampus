@@ -59,6 +59,7 @@ The e2e tests sign in through Mailpit and use `SUPABASE_SERVICE_ROLE_KEY` from `
 
 - **Public pages are cached** for everyone and rebuilt every 5 minutes, or at once after an admin saves (`revalidate` in the page, `lib/supabase/public.ts` for the data). They must never read cookies. Personal parts, such as the menu, come from `/api/me` in the browser (`components/Session.tsx`).
 - **Security headers** are in `next.config.ts`. A new outside service (analytics, images, payments) has to be added to the content security policy there, or the browser blocks it.
+- **Netlify adds a comment and a badge script** to every page. `lib/page-setup.ts` stops that from making React rebuild the page and lose the theme or the signed-in menu.
 - **Signed-out visitors** are sent to sign in by `middleware.ts`; the pages and the database check again.
 
 ## Keeping questions right

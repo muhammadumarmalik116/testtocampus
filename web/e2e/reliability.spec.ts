@@ -66,3 +66,35 @@ test("a public page opened before can be read offline", async ({ page, context }
   await expect(page.getByRole("heading", { level: 1 })).toContainText("offline");
   await context.setOffline(false);
 });
+
+test.describe("hosting", () => {
+  test.use({ serviceWorkers: "block" });   // it would answer before page.route can change the page
+
+  // Netlify adds a comment to <head> and a script after </html>. Neither may cost a visitor their theme or menu.
+  for (const [name, change] of [
+    ["Netlify's additions", (html: string) => html.replace(/(<meta charSet="utf-8"\/>)/i, "$1\n<!-- hosted on Netlify -->") + '<script async src="/sw.js?hud"></script>'],
+    ["a page React has to rebuild", (html: string) => html.replace(/<a class="skip"(.*?)<\/a>/, '<b class="skip"$1</b>')],
+  ] as const) {
+    test(`theme and signed-in menu survive ${name}`, async ({ page }) => {
+      await signIn(page, uniqueEmail("hosted"));
+      await page.evaluate(() => localStorage.setItem("theme", "dark"));
+      const errors: string[] = [];
+      let changed = false;
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.route("**/dates", async (route) => {
+        const response = await route.fetch();
+        const html = await response.text();
+        expect(change(html)).not.toBe(html);
+        changed = true;
+        await route.fulfill({ response, body: change(html) });
+      });
+      await page.goto("/dates");
+      await page.waitForLoadState("networkidle");
+      expect(changed).toBe(true);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      await expect(page.getByRole("banner").getByRole("link", { name: "Dashboard" })).toBeVisible();
+      if (name.startsWith("Netlify")) expect(errors.filter((e) => /#418|[Hh]ydrat/.test(e))).toEqual([]);
+      else expect(errors.join()).toMatch(/#418|[Hh]ydrat/);
+    });
+  }
+});
