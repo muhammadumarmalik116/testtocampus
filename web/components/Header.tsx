@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { getSession } from "@/lib/auth";
-import NavLinks from "./NavLinks";
+import NavLinks, { PremiumPill } from "./NavLinks";
 import ThemeToggle from "./ThemeToggle";
 
-export default async function Header() {
-  const session = await getSession().catch(() => null);
+// The same for every visitor, so pages can be cached; the personal links are filled in by NavLinks.
+export default function Header() {
   return (
     <header className="navbar">
       <nav className="container nav-inner" aria-label="Main">
@@ -14,8 +13,8 @@ export default async function Header() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="logo-dark" src="/images/logo-dark-bg.svg" alt="Test to Campus" width={528} height={100} />
         </Link>
-        <NavLinks signedIn={Boolean(session)} role={session?.profile?.role} />
-        {session && session.premium && <span className="premium-pill" title="Premium is active">Premium</span>}
+        <NavLinks />
+        <PremiumPill />
         <ThemeToggle />
       </nav>
     </header>

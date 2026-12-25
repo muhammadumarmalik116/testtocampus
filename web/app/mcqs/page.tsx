@@ -5,6 +5,9 @@ import { slug } from "@/lib/slug";
 
 export const metadata: Metadata = { title: "Free Sample MCQs with Answers", description: "Free sample MCQs with answers and explanations for MDCAT, ECAT, NUST NET, FAST, GIKI, PIEAS and more, by subject.", alternates: { canonical: "/mcqs" } };
 
+// Built once and kept in the cache for everyone; built again every 5 minutes and after admin changes.
+export const revalidate = 300;
+
 export default async function Mcqs() {
   const [tests, counts] = await Promise.all([getTests(), getCounts()]);
   return (

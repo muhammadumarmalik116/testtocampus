@@ -27,7 +27,7 @@ test("study plan and topic practice", async ({ page }) => {
   await answerFirst(page);
   await expect(page.getByText("Correct!")).toBeVisible();
   await page.goto("/topics?test=net");
-  await expect(page.locator(".topic-card").filter({ hasText: topic })).toContainText("100% right of 1 answered");
+  await expect(page.locator("#main .topic-card").filter({ hasText: topic })).toContainText("100% right of 1 answered");
   await page.goto("/dashboard");
   await expect(page.getByRole("link", { name: "Open my plan" })).toBeVisible();
 });

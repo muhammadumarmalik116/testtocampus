@@ -48,12 +48,19 @@ The e2e tests sign in through Mailpit and use `SUPABASE_SERVICE_ROLE_KEY` from `
 - **Smart revision** (`/revise`): a wrong answer comes back after 1, 3, 7 and 14 days, then counts as mastered. The `track_review` trigger keeps the schedule.
 - **Daily Challenge** (`/daily`): up to 10 free questions per test, the same for everyone, new at midnight Pakistan time, with a leaderboard.
 - **Verified news** (`/news`): posted from `/admin/news` as Verified, Update or Rumour check, with a source link.
-- **Installable app**: `app/manifest.ts` and `public/sw.js`. Pages always load from the network; only build files and images are cached.
+- **Installable app**: `app/manifest.ts` and `public/sw.js`. Pages load from the network first. Public pages you opened before can be read offline; quizzes, accounts and payments are never saved.
 
 - **Weekend National Mock** (`/mock`): one free, timed 40-question paper per test each week, the same for everyone, open Friday to Sunday (`weekly_mock` in `app_settings`: `first_day` 1 to 7 from Monday, and `days`). Ranks show at once; answers open when the mock closes.
 - **Study plan** (`/plan`): counts down to the student's test and picks topics by their weight in the paper and the student's own accuracy. Worked out in `lib/plan.ts`.
 - **Topics** (`/topics`): practise one topic, with accuracy for each.
 - **Sample MCQs** (`/mcqs`): public pages with free questions and answers, for students arriving from a web search.
+
+## Speed and safety
+
+- **Public pages are cached** for everyone and rebuilt every 5 minutes, or at once after an admin saves (`revalidate` in the page, `lib/supabase/public.ts` for the data). They must never read cookies. Personal parts, such as the menu, come from `/api/me` in the browser (`components/Session.tsx`).
+- **Security headers** are in `next.config.ts`. A new outside service (analytics, images, payments) has to be added to the content security policy there, or the browser blocks it.
+- **Netlify adds a comment and a badge script** to every page. `lib/page-setup.ts` stops that from making React rebuild the page and lose the theme or the signed-in menu.
+- **Signed-out visitors** are sent to sign in by `middleware.ts`; the pages and the database check again.
 
 ## Keeping questions right
 

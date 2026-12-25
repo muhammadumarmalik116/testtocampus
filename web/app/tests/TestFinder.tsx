@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useMe } from "@/components/Session";
 import { FIELD_NAMES, type Test } from "@/lib/types";
 
 const COMPARE_ROWS: [string, keyof Test][] = [
@@ -9,8 +10,12 @@ const COMPARE_ROWS: [string, keyof Test][] = [
 ];
 
 // Entry Tests: search, field filter, "my tests" and compare up to three.
-export default function TestFinder({ tests, initialQuery, myTests }: { tests: Test[]; initialQuery: string; myTests: string[] | null }) {
-  const [query, setQuery] = useState(initialQuery);
+export default function TestFinder({ tests }: { tests: Test[] }) {
+  const me = useMe();
+  const myTests = me?.signedIn ? me.tests : null;
+  const [query, setQuery] = useState("");
+  // The search box on the home page opens /tests?q=...
+  useEffect(() => { const q = new URLSearchParams(window.location.search).get("q"); if (q) setQuery(q); }, []);
   const [field, setField] = useState("all");
   const [compare, setCompare] = useState<string[]>([]);
   const [note, setNote] = useState("");

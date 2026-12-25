@@ -73,7 +73,7 @@ input, textarea, select { font: inherit; width: 100%; padding: .7rem .9rem; bord
 .hero h1 span { color: #5EEAD4; }
 .hero p, .page-head p { color: var(--sky); margin-top: .8rem; max-width: 56ch; }
 .search-form { display: flex; gap: .5rem; margin-top: 1.5rem; }
-.next-card { background: #F9FAFB; color: #0B1B33; border-radius: 18px; padding: 1.5rem; border-top: 8px solid var(--teal); animation: rise .7s ease both; }
+.next-card { background: #F9FAFB; color: #0B1B33; border-radius: 18px; padding: 1.5rem; border-top: 8px solid var(--teal);; }
 .next-card .muted { color: #526079; }
 .big-number { font-size: 4rem; font-weight: 800; color: var(--teal-dark); line-height: 1; margin: .5rem 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -174,27 +174,14 @@ th, td { border: 1px solid var(--line); padding: .7rem; text-align: left; vertic
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
-main { animation: page-in .45s ease both; }
-@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-/* 15b. Scroll reveal: JS adds .reveal (hidden), then .show when it scrolls into view */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease, border-color .2s, box-shadow .2s; }
-.reveal.show { opacity: 1; transform: none; }
 
 /* 15c. Smooth theme switch: only while the button is clicked (class added by main.js) */
 .theme-fade, .theme-fade * { transition: background-color .4s ease, color .4s ease, border-color .4s ease !important; }
 
 /* 15d. Scroll progress bar, navbar shadow, back-to-top button */
-.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30; background: linear-gradient(90deg, var(--teal), #5EEAD4); transform: scaleX(0); transform-origin: left; }
 .navbar { transition: box-shadow .3s; }
 .navbar.scrolled { box-shadow: 0 6px 24px rgba(11, 27, 51, .12); }
-.to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 25; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--teal-dark); color: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: 0 6px 18px rgba(13, 148, 136, .4); opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none; transition: opacity .3s, transform .3s; }
-.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-.to-top:hover { transform: translateY(-3px); }
 
-/* 15e. Toast message (replaces alert boxes) */
-.toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 40; background: var(--navy); color: #fff; border: 1px solid var(--teal); padding: .7rem 1.2rem; border-radius: 12px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; transform: translate(-50%, 30px); transition: opacity .3s, transform .3s; pointer-events: none; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* 15f. Richer hover effects */
 .nav-links a { position: relative; transition: background .2s, color .2s; }
@@ -222,20 +209,8 @@ main { animation: page-in .45s ease both; }
 /* 15h. Home hero: drifting glow shapes, staggered entrance, rotating word */
 .hero { position: relative; overflow: hidden; }
 .hero-inner { position: relative; z-index: 1; }
-.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .45; animation: drift 14s ease-in-out infinite alternate; }
-.blob-1 { width: 360px; height: 360px; background: var(--teal); top: -120px; left: -80px; }
-.blob-2 { width: 300px; height: 300px; background: #1D4ED8; bottom: -140px; right: 10%; animation-delay: -7s; opacity: .3; }
-@keyframes drift { to { transform: translate(80px, 60px) scale(1.15); } }
-.hero-text > * { animation: rise .7s ease both; }
-.hero-text > *:nth-child(2) { animation-delay: .1s; }
-.hero-text > *:nth-child(3) { animation-delay: .2s; }
-.hero-text > *:nth-child(4) { animation-delay: .3s; }
-.next-card { animation-delay: .35s; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+.next-card { box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
 .eyebrow { color: #5EEAD4 !important; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; margin: 0 0 .6rem !important; }
-#rotating-word { display: inline-block; color: #F9FAFB; transition: opacity .3s, transform .3s; }
-#rotating-word.out { opacity: 0; transform: translateY(-8px); }
-.caret { display: inline-block; width: 2px; height: 1em; background: #5EEAD4; margin-left: 4px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 
 /* 15i. Live countdown boxes */
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: .8rem 0 1rem; }
@@ -280,15 +255,9 @@ main { animation: page-in .45s ease both; }
 .result-card h3 { margin-top: 1rem; }
 .result-card ul { text-align: left; display: inline-block; }
 .result-card .row { justify-content: center; }
-/* conic-gradient colours --p percent of the circle teal and the rest grey */
-.score-ring { --p: 0; width: 140px; height: 140px; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--teal) calc(var(--p) * 1%), var(--line) 0); }
-.score-ring span { width: 108px; height: 108px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; color: var(--link); }
 .timer.warn { color: #DC2626; animation: pulse 1s ease-in-out infinite; }
 [data-theme="dark"] .timer.warn { color: #FCA5A5; }
 
-/* 15o. Confetti pieces (created by confetti() in effects.js) */
-.confetti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 50; border-radius: 2px; pointer-events: none; animation: fall linear forwards; }
-@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 
 /* 15p. Calculator: breakdown bar fills from the left */
 .agg-bar { display: flex; height: 14px; border-radius: 9px; overflow: hidden; background: var(--line); margin: .6rem 0 1rem; }
@@ -314,7 +283,6 @@ main { animation: page-in .45s ease both; }
   .stats { grid-template-columns: 1fr 1fr; margin-top: 1rem; }
   .qotd-options { grid-template-columns: 1fr; }
   .countdown strong { font-size: 1.5rem; }
-  .blob { display: none; }
 }
 
 /* ================================================================
@@ -674,4 +642,102 @@ table.leaderboard tr.me td { background: var(--tint); }
   .topic-card p, .topic-card h3, .topic-card .meter { grid-column: 1; }
   .topic-card form, .topic-card > .btn { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
   .topic-card .btn { margin: 0; }
+}
+
+/* ================================================================
+   20. The answer sheet (Dec 2026). One idea runs through the site: filling in a bubble.
+   It is the picture on the home page, the A to D buttons in every quiz and the score at the end.
+   Everything here is SVG and CSS. We only move "transform", "opacity" and SVG strokes, and the
+   reduced-motion rule in section 12 switches all of it off, leaving the finished picture.
+   ================================================================ */
+[data-auth="in"] .when-out, html:not([data-auth="in"]) .when-in { display: none; }
+
+/* 20a. Home: the filled bubbles become the path to campus. Plays once. */
+.hero { padding: 3.5rem 0 0; background: #0B1B33; }
+.hero-inner { align-items: start; }
+.campus-path { display: block; width: min(1240px, 100%); height: auto; margin: 1rem auto 0; }
+.cp-empty { fill: none; stroke: #2B4A75; stroke-width: 1.5; }
+.cp-dot { fill: #5EEAD4; transform-box: fill-box; transform-origin: center; animation: ink .4s cubic-bezier(.3, 1.4, .5, 1) both; }
+.cp-line { fill: none; stroke: #0D9488; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: draw 1.7s .35s linear both; }
+.cp-wall { fill: #1B3A63; }
+.cp-wall-front { fill: #234A7C; }
+.cp-dome { fill: #0D9488; }
+.cp-trim { fill: #BAE6FD; }
+.cp-door { fill: #0B1B33; }
+.cp-window { fill: #FCD34D; animation: lights .5s both; }
+.cp-pole { stroke: #BAE6FD; stroke-width: 3; stroke-linecap: round; }
+.cp-flag { fill: #F59E0B; animation: raise .7s 2.1s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes ink { from { opacity: 0; transform: scale(.2); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lights { from { fill: #0B1B33; } }
+@keyframes raise { from { opacity: 0; transform: translateY(38px); } }
+.stats { margin-top: 0; padding-top: 1.5rem; }
+
+/* 20b. Other page headers: a strip of the same answer sheet on the right */
+.page-head { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='150' fill='none' stroke='%232B4A75' stroke-width='1.5'%3E%3Cg id='c'%3E%3Ccircle cx='25' cy='20' r='11'/%3E%3Ccircle cx='25' cy='56' r='11'/%3E%3Ccircle cx='25' cy='92' r='11'/%3E%3Ccircle cx='25' cy='128' r='11'/%3E%3Ccircle cx='68' cy='20' r='11'/%3E%3Ccircle cx='68' cy='56' r='11'/%3E%3Ccircle cx='68' cy='92' r='11'/%3E%3Ccircle cx='68' cy='128' r='11'/%3E%3Ccircle cx='111' cy='20' r='11'/%3E%3Ccircle cx='111' cy='56' r='11'/%3E%3Ccircle cx='111' cy='92' r='11'/%3E%3Ccircle cx='111' cy='128' r='11'/%3E%3Ccircle cx='154' cy='20' r='11'/%3E%3Ccircle cx='154' cy='56' r='11'/%3E%3Ccircle cx='154' cy='92' r='11'/%3E%3Ccircle cx='154' cy='128' r='11'/%3E%3Ccircle cx='197' cy='20' r='11'/%3E%3Ccircle cx='197' cy='56' r='11'/%3E%3Ccircle cx='197' cy='92' r='11'/%3E%3Ccircle cx='197' cy='128' r='11'/%3E%3Ccircle cx='240' cy='20' r='11'/%3E%3Ccircle cx='240' cy='56' r='11'/%3E%3Ccircle cx='240' cy='92' r='11'/%3E%3Ccircle cx='240' cy='128' r='11'/%3E%3C/g%3E%3Cg fill='%230D9488' stroke='none'%3E%3Ccircle cx='25' cy='128' r='11'/%3E%3Ccircle cx='68' cy='92' r='11'/%3E%3Ccircle cx='111' cy='92' r='11'/%3E%3Ccircle cx='154' cy='56' r='11'/%3E%3Ccircle cx='197' cy='56' r='11'/%3E%3Ccircle cx='240' cy='20' r='11'/%3E%3C/g%3E%3C/svg%3E") no-repeat right max(1rem, calc((100vw - 1100px) / 2 - 60px)) center, #0B1B33; }
+
+/* 20c. Answer buttons: the letter is a bubble that fills when you choose it */
+.option { display: flex; align-items: center; gap: .8rem; }
+.bubble { position: relative; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--muted); border-radius: 50%; font-size: .82rem; font-weight: 700; line-height: 1; z-index: 0; overflow: hidden; transition: color .15s, border-color .15s; }
+.bubble::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform .22s cubic-bezier(.3, 1.3, .5, 1); }
+.option.selected .bubble, .option.correct .bubble, .option.wrong .bubble { color: #fff; border-color: transparent; }
+.option.selected .bubble::before, .option.correct .bubble::before, .option.wrong .bubble::before { transform: scale(1); }
+.option.selected .bubble::before { background: #0F766E; }
+.option.correct .bubble::before { background: #15803D; }
+.option.wrong .bubble::before { background: #B91C1C; }
+.quiz-card { animation: next-question .28s ease-out both; }
+.quiz-card:hover { transform: none; }
+@keyframes next-question { from { opacity: 0; transform: translateX(18px); } }
+.progress { overflow: hidden; }
+.progress div { width: 100%; transform-origin: left; transition: transform .35s ease; }
+.review.card { animation: rise .3s ease both; }
+
+/* 20d. Result: the ring draws itself, and a high score gets a short burst of confetti */
+.score-wrap { position: relative; width: 140px; height: 140px; margin: 0 auto 1rem; display: grid; place-items: center; }
+.score { position: absolute; inset: 0; transform: rotate(-90deg); }
+.score circle { fill: none; stroke-width: 14; }
+.score-track { stroke: var(--line); }
+.score-arc { stroke: var(--teal); animation: score 1.1s cubic-bezier(.3, .7, .2, 1) both; }
+@keyframes score { from { stroke-dasharray: 0 100; } }
+.score-wrap strong { font-size: 1.8rem; color: var(--link); }
+.burst { position: absolute; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; opacity: 0; }
+.meter span { transform-origin: left; animation: grow .8s ease both; }
+
+/* 20e. Small drawings */
+.art { display: block; overflow: visible; }
+.a-paper { fill: var(--bg); stroke: var(--link); stroke-width: 2.5; }
+.a-line { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.a-teal { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; }
+.a-fill { fill: var(--teal); }
+.a-soft { fill: var(--line); }
+.a-warm { fill: #F59E0B; }
+.a-warm-line { fill: none; stroke: #F59E0B; stroke-width: 4; stroke-linecap: round; }
+.feature-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+a.feature { display: grid; align-content: start; color: var(--text); text-decoration: none; }
+.feature .art { margin-bottom: .9rem; }
+.feature p { color: var(--muted); font-size: .95rem; }
+.feature-link { margin-top: .8rem; color: var(--link); font-weight: 700; text-decoration: underline; }
+.empty-state { display: grid; justify-items: center; text-align: center; max-width: 620px; padding: 3.5rem 0; }
+.empty-state h1 { font-size: 1.9rem; }
+.empty-state .art { width: 144px; height: 120px; margin-bottom: 1rem; }
+.empty-state .row { justify-content: center; }
+.empty-state p { margin-bottom: 1rem; }
+.empty-board { display: grid; justify-items: center; gap: .6rem; padding: 1.2rem 0; text-align: center; }
+.medal { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #1F2937; }
+.medal-1 { background: #FCD34D; }
+.medal-2 { background: #CBD5E1; }
+.medal-3 { background: #E8A87C; }
+
+/* 20f. Loading shapes and the offline strip */
+.skeleton-title { margin: 0; color: #F9FAFB !important; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.bone { height: 1.1rem; border-radius: 8px; background: var(--line); animation: pulse 1.3s ease-in-out infinite; }
+.bone.short { width: 55%; margin-top: .8rem; }
+.bone-dark { width: min(420px, 70%); margin-top: 1rem; background: #24406A; }
+.offline-bar { background: #FEF3C7; color: #713F12; text-align: center; font-weight: 600; font-size: .9rem; padding: .5rem 1rem; }
+
+@media (max-width: 900px) { .page-head { background-image: none; } }
+@media (max-width: 700px) {
+  .hero { padding-top: 2.25rem; overflow: hidden; }
+  /* Phones show the right-hand part, where the path reaches campus */
+  .campus-path { width: 760px; margin-left: calc(100vw - 760px); }
 }

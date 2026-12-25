@@ -37,7 +37,7 @@ export default async function QuizPage({ params }: { params: Promise<{ id: strin
     <section className="container">
       <h1 className="sr-only">{testName} quiz</h1>
       <QuizRunner attemptId={id} testName={testName} mode={attempt.mode} questions={attempt.questions}
-        startedAt={attempt.started_at} durationSec={attempt.duration_sec} checked={attempt.checked ?? {}} />
+        startedAt={attempt.started_at} serverNow={Date.now()} durationSec={attempt.duration_sec} checked={attempt.checked ?? {}} />
     </section>
   );
 }

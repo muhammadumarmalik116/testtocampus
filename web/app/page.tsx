@@ -1,31 +1,43 @@
 import Link from "next/link";
+import Art, { type ArtName } from "@/components/Art";
+import CampusPath from "@/components/CampusPath";
 import Countdown from "@/components/Countdown";
 import DateRow from "@/components/DateRow";
+import KeepFresh from "@/components/KeepFresh";
 import NewsCard from "@/components/NewsCard";
 import QuestionOfTheDay from "@/components/QuestionOfTheDay";
-import { getTests, getUpcomingEvents, getWeekly, testName } from "@/lib/data";
+import { getStats, getTests, getUpcomingEvents, getWeeklyCached, testName } from "@/lib/data";
 import { formatDate, formatDay } from "@/lib/dates";
 import { getNews } from "@/lib/news";
-import { createClient } from "@/lib/supabase/server";
+import { must, publicClient } from "@/lib/supabase/public";
+
+// Built once and kept in the cache for everyone; built again every 5 minutes and after admin changes.
+export const revalidate = 300;
+
+const FEATURES: { art: ArtName; title: string; text: string; href: string; link: string }[] = [
+  { art: "practice", title: "Free daily practice", text: "Up to 25 explained MCQs a day and one timed mock per test, free with an account.", href: "/quizzes", link: "Start practising" },
+  { art: "plan", title: "A plan for every day", text: "Give us your test date. We count down and pick the topics that will gain you the most marks.", href: "/plan", link: "Make a plan" },
+  { art: "revise", title: "Smart revision", text: "Every question you get wrong comes back after 1, 3, 7 and 14 days until you have mastered it.", href: "/revise", link: "How it works" },
+  { art: "merit", title: "Merit calculator", text: "Work out your aggregate with NUST, FAST and MDCAT formulas.", href: "/calculator", link: "Calculate" },
+];
 
 export default async function Home() {
-  const supabase = await createClient();
+  const supabase = publicClient();
   const [tests, events, stats, qotd, news, players, weekly] = await Promise.all([
     getTests(),
     getUpcomingEvents(),
-    supabase.rpc("site_stats").then((r) => r.data as { tests: number; questions: number; upcoming: number } | null),
-    supabase.rpc("question_of_the_day").then((r) => r.data),
+    getStats(),
+    supabase.rpc("question_of_the_day").then(must),
     getNews(3),
-    supabase.rpc("daily_counts").then((r) => ((r.data ?? []) as { players: number }[]).reduce((n, x) => n + x.players, 0)),
-    getWeekly(),
+    supabase.rpc("daily_counts").then((r) => ((must(r) ?? []) as { players: number }[]).reduce((n, x) => n + x.players, 0)),
+    getWeeklyCached(),
   ]);
   const next = events[0];
 
   return (
     <>
+      <KeepFresh at={Date.now()} />
       <section className="hero">
-        <div className="blob blob-1" aria-hidden="true" />
-        <div className="blob blob-2" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-text">
             <p className="eyebrow">MDCAT · ECAT · NUST NET · FAST · and more</p>
@@ -48,6 +60,7 @@ export default async function Home() {
             ) : <h2>No upcoming dates yet</h2>}
           </aside>
         </div>
+        <CampusPath />
       </section>
 
       <section className="container stats">
@@ -99,17 +112,18 @@ export default async function Home() {
       {qotd && (
         <section className="container">
           <h2>Question of the day</h2>
-          <QuestionOfTheDay q={{ ...qotd, test_name: testName(tests, qotd.test_id) }} />
+          <QuestionOfTheDay key={qotd.id} q={{ ...qotd, test_name: testName(tests, qotd.test_id) }} />
         </section>
       )}
 
       <section className="container">
         <h2>Start preparing</h2>
-        <div className="grid">
-          <article className="card"><h3>Free daily practice</h3><p>Up to 25 explained MCQs a day and one timed mock per test, free with an account.</p><p><Link href="/quizzes">Start practising</Link></p></article>
-          <article className="card"><h3>A plan for every day</h3><p>Give us your test date. We count down and pick the topics that will gain you the most marks.</p><p><Link href="/plan">Make a plan</Link></p></article>
-          <article className="card"><h3>Smart revision</h3><p>Every question you get wrong comes back after 1, 3, 7 and 14 days until you have mastered it.</p><p><Link href="/revise">How it works</Link></p></article>
-          <article className="card"><h3>Merit calculator</h3><p>Work out your aggregate with NUST, FAST and MDCAT formulas.</p><p><Link href="/calculator">Calculate</Link></p></article>
+        <div className="grid feature-grid">
+          {FEATURES.map((f) => (
+            <Link key={f.href} className="card feature" href={f.href}>
+              <Art name={f.art} /><h3>{f.title}</h3><p>{f.text}</p><span className="feature-link">{f.link}</span>
+            </Link>
+          ))}
         </div>
       </section>
     </>

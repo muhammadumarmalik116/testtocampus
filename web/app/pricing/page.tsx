@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PassLink, PromoNote } from "./Promo";
 import { getCounts, getPlans, getTests, testName } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
 
@@ -7,9 +8,11 @@ export const metadata: Metadata = { title: "Pricing", description: "Free daily p
 
 const PAID_FEATURES = ["Unlimited practice, by subject or topic", "Unlimited timed mocks at real paper speed", "A study plan that uses the whole bank", "Rank, percentile and the full mistake notebook"];
 
-export default async function PricingPage({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
-  const [plans, tests, counts, q] = await Promise.all([getPlans(), getTests(), getCounts(), searchParams]);
-  const code = (q.code ?? "").replace(/[^a-z0-9]/gi, "").slice(0, 20).toUpperCase();
+// Built once and kept in the cache for everyone; built again every 5 minutes and after admin changes.
+export const revalidate = 300;
+
+export default async function PricingPage() {
+  const [plans, tests, counts] = await Promise.all([getPlans(), getTests(), getCounts()]);
   const bank = tests.map((t) => ({ ...t, free: 0, total: 0 }));
   for (const c of counts) { const b = bank.find((x) => x.id === c.test_id); if (b) { b.free += c.free; b.total += c.total; } }
   return (
@@ -17,7 +20,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <div className="page-head"><div className="container"><h1>Pricing</h1><p>Pay once with Easypaisa, JazzCash, Raast or bank transfer. Passes never renew by themselves.</p></div></div>
       <section className="container">
         <h2 className="sr-only">Plans</h2>
-        {code && <p className="alert info">Discount code <strong>{code}</strong> will be applied at checkout.</p>}
+        <PromoNote />
         <div className="price-grid">
           <article className="card price-card">
             <h3>Free</h3>
@@ -42,7 +45,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
                 {" · "}{p.valid_until ? `valid until ${formatDate(p.valid_until)}` : `${p.days} days`}
               </p>
               <ul>{PAID_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
-              <Link className={`btn block${p.featured ? "" : " outline"}`} href={`/checkout/${p.id}${code ? `?code=${code}` : ""}`}>Get {p.name}</Link>
+              <PassLink plan={p.id} name={p.name} featured={p.featured} />
             </article>
           ))}
         </div>

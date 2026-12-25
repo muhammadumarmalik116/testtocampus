@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import ReportButton from "@/components/ReportButton";
-import { getSession } from "@/lib/auth";
+import { SignedInReport } from "@/components/ReportButton";
 import { getCounts, getTest } from "@/lib/data";
 import { slug } from "@/lib/slug";
-import { createClient } from "@/lib/supabase/server";
+import { must, publicClient } from "@/lib/supabase/public";
 
 type Props = { params: Promise<{ test: string; subject: string }> };
 type Sample = { id: string; topic: string; body: string; options: string[]; correct: number; explanation: string; reviewed: boolean };
 const LETTERS = ["A", "B", "C", "D"];
+
+// Built once and kept in the cache for everyone; built again every 5 minutes and after admin changes.
+export const revalidate = 300;
+export const generateStaticParams = async () => (await getCounts()).filter((c) => c.free > 0).map((c) => ({ test: c.test_id, subject: slug(c.subject) }));
 
 const find = cache(async (testId: string, subjectSlug: string) => {
   const [test, counts] = await Promise.all([getTest(testId), getCounts()]);
@@ -35,8 +38,7 @@ export default async function SampleMcqs({ params }: Props) {
   const hit = await find(p.test, p.subject);
   if (!hit) notFound();
   const { test, subject, others } = hit;
-  const supabase = await createClient();
-  const [session, { data }] = await Promise.all([getSession(), supabase.rpc("sample_questions", { p_test: test.id, p_subject: subject.subject })]);
+  const data = must(await publicClient().rpc("sample_questions", { p_test: test.id, p_subject: subject.subject }));
   const questions = (data ?? []) as Sample[];
   return (
     <>
@@ -51,7 +53,7 @@ export default async function SampleMcqs({ params }: Props) {
             <details><summary>Show the answer<span className="sr-only"> to question {i + 1}</span></summary>
               <p><strong>{LETTERS[q.correct]}. {q.options[q.correct]}</strong></p>{q.explanation && <p className="muted">{q.explanation}</p>}
             </details>
-            {session && <ReportButton questionId={q.id} />}
+            <SignedInReport questionId={q.id} />
           </article>
         ))}
         <div className="card daily-banner" style={{ marginTop: "1.5rem" }}>

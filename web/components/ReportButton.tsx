@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useMe } from "./Session";
 import { reportQuestion } from "@/app/quiz/[id]/actions";
 
 // "Report an error" under a question: a short note goes to the admin's reports list.
@@ -15,9 +16,14 @@ export default function ReportButton({ questionId }: { questionId: string }) {
       <textarea id={`r-${questionId}`} rows={2} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={1000} />
       {result && <p className="error" role="alert">{result.message}</p>}
       <div className="row" style={{ marginTop: ".4rem" }}>
-        <button type="button" className="btn small" onClick={async () => setResult(await reportQuestion(questionId, reason))}>Send report</button>
+        <button type="button" className="btn small" onClick={async () => setResult(await reportQuestion(questionId, reason).catch(() => ({ ok: false, message: "No connection. Please try again." })))}>Send report</button>
         <button type="button" className="btn small outline" onClick={() => setOpen(false)}>Cancel</button>
       </div>
     </div>
   );
+}
+
+// On public pages: only signed-in students can send a report.
+export function SignedInReport({ questionId }: { questionId: string }) {
+  return useMe()?.signedIn ? <ReportButton questionId={questionId} /> : null;
 }
